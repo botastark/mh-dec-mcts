@@ -1,0 +1,25 @@
+swarm_rect IGd_BM_R5, 1 UAV: 20 runs x 100 steps (mean +- std over runs; vs the first planner: paired difference +- s.e.; nan = never reached)
+                             planner  steps to 80% cov   to 95%    backfill %   avg MSE vs mhmcts:horizon=4,rollout=greedy,stride=2 (paired)  final MSE mean alt       stall  stalled incomplete      plan s/step
+mhmcts:horizon=4,rollout=greedy,stride=2        57 +-   5     81    24.7 +- 3.8    0.1102 +0.0000 +- 0.0000 ( +0.0%)    0.01916    20.9m   8.4 +- 2.3     1/20       3/20    0.670 +- 0.221
+mhmcts:horizon=4,rollout=greedy,stride=4        56 +-   6     73    24.3 +- 7.0    0.1085 -0.0016 +- 0.0014 ( -1.5%)    0.01854    21.1m   8.2 +- 2.4     1/20       5/20    0.235 +- 0.077
+                     greedy:stride=2        57 +-   5     68    40.9 +- 9.3    0.1062 -0.0040 +- 0.0033 ( -3.6%)    0.01048    20.4m   9.3 +- 8.1     1/20       1/20    0.007 +- 0.002
+                     greedy:stride=4        59 +-  10     67    39.8 +- 6.4    0.1055 -0.0046 +- 0.0030 ( -4.2%)    0.00909    20.5m   8.8 +- 5.0     1/20       1/20    0.003 +- 0.001
+decmcts:horizon=4,rollout=greedy,stride=2,log_root=true        55 +-   1     74    35.1 +- 5.0    0.1036 -0.0066 +- 0.0011 ( -6.0%)    0.01439    20.7m   8.0 +- 2.6     1/20       3/20    0.398 +- 0.139
+decmcts:horizon=4,rollout=greedy,stride=2,reward=variance        53 +-   8     71    29.4 +- 4.7    0.1038 -0.0063 +- 0.0015 ( -5.7%)    0.01649    22.1m   8.3 +- 2.2     0/20       1/20    0.407 +- 0.140
+                            mhgreedy        62 +-   8     75    23.4 +- 6.1    0.1140 +0.0038 +- 0.0022 ( +3.5%)    0.01574    21.8m   8.3 +- 2.2     0/20       0/20    0.067 +- 0.028
+                mhgreedy:budget=true        57 +-   7     86    25.1 +- 4.4    0.1135 +0.0034 +- 0.0017 ( +3.1%)    0.01808    22.9m   7.8 +- 1.9     0/20       1/20    0.081 +- 0.032
+              mhgreedy:hl_rollouts=0        57 +-   4     67    37.1 +- 6.9    0.1037 -0.0065 +- 0.0017 ( -5.9%)    0.00825    20.4m   7.8 +- 1.8     0/20       0/20    0.061 +- 0.019
+  mhgreedy:budget=true,hl_rollouts=0        59 +-   8     78    31.3 +- 9.9    0.1108 +0.0006 +- 0.0020 ( +0.6%)    0.01285    22.1m   8.0 +- 1.7     0/20       0/20    0.065 +- 0.023
+
+                     avg MSE per run   median      std  90th pct    worst  stall >= trap  avg MSE of stalled runs
+mhmcts:horizon=4,rollout=greedy,stride=2   0.1101   0.0060    0.1153   0.1254          1/20                   0.1254
+mhmcts:horizon=4,rollout=greedy,stride=4   0.1091   0.0066    0.1140   0.1286          1/20                   0.1138
+                     greedy:stride=2   0.0979   0.0153    0.1192   0.1598          1/20                   0.1598
+                     greedy:stride=4   0.0978   0.0139    0.1235   0.1469          1/20                   0.1469
+decmcts:horizon=4,rollout=greedy,stride=2,log_root=true   0.1019   0.0053    0.1112   0.1166          1/20                   0.1110
+decmcts:horizon=4,rollout=greedy,stride=2,reward=variance   0.1021   0.0070    0.1103   0.1266          0/20                      nan
+                            mhgreedy   0.1114   0.0083    0.1239   0.1368          0/20                      nan
+                mhgreedy:budget=true   0.1112   0.0072    0.1210   0.1346          0/20                      nan
+              mhgreedy:hl_rollouts=0   0.0986   0.0084    0.1158   0.1224          0/20                      nan
+  mhgreedy:budget=true,hl_rollouts=0   0.1095   0.0088    0.1198   0.1278          0/20                      nan
+

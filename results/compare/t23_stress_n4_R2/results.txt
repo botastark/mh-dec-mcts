@@ -1,0 +1,22 @@
+swarm_rect IGd_BM_R2, 4 UAVs: 10 runs x 100 steps (mean +- std over runs; vs the first planner: paired difference +- s.e.; nan = never reached)
+                             planner  steps to 80% cov   to 95%    backfill %   avg MSE         vs greedy (paired)  final MSE mean alt       stall  stalled incomplete      plan s/step
+                              greedy        20 +-   4     27     9.8 +- 6.4    0.0801 +0.0000 +- 0.0000 ( +0.0%)    0.00275    21.1m   7.9 +- 2.7     1/10       0/10    0.107 +- 0.052
+decmcts:horizon=4,rollout=greedy,stride=2        20 +-   3     28     7.9 +- 4.3    0.0820 +0.0018 +- 0.0036 ( +2.3%)    0.00238    21.1m   7.9 +- 2.1     0/10       0/10    1.621 +- 0.400
+mhmcts:horizon=4,rollout=greedy,stride=2        22 +-   1     30     8.7 +- 2.4    0.0683 -0.0118 +- 0.0048 (-14.8%)    0.00088    21.8m   7.3 +- 1.3     0/10       0/10    2.086 +- 0.495
+                            mhgreedy        21 +-   1     30     9.6 +- 2.4    0.0769 -0.0032 +- 0.0036 ( -4.0%)    0.00195    21.6m   7.6 +- 1.6     0/10       0/10    0.180 +- 0.077
+                mhgreedy:budget=true        19 +-   1     28     7.1 +- 3.2    0.0760 -0.0041 +- 0.0051 ( -5.1%)    0.00213    21.5m   7.5 +- 1.6     0/10       0/10    0.190 +- 0.075
+
+                     avg MSE per run   median      std  90th pct    worst  stall >= trap  avg MSE of stalled runs
+                              greedy   0.0834   0.0137    0.0954   0.0968          1/10                   0.0968
+decmcts:horizon=4,rollout=greedy,stride=2   0.0835   0.0097    0.0915   0.1015          0/10                      nan
+mhmcts:horizon=4,rollout=greedy,stride=2   0.0671   0.0033    0.0720   0.0756          0/10                      nan
+                            mhgreedy   0.0778   0.0066    0.0843   0.0878          0/10                      nan
+                mhgreedy:budget=true   0.0759   0.0056    0.0826   0.0845          0/10                      nan
+
+                                team        overlap   connectivity   misalignment      balance
+                              greedy   0.242 +-0.084   0.210 +-0.138   0.017 +-0.006  0.34 +-0.17
+decmcts:horizon=4,rollout=greedy,stride=2   0.280 +-0.070   0.298 +-0.109   0.018 +-0.004  0.31 +-0.12
+mhmcts:horizon=4,rollout=greedy,stride=2   0.409 +-0.096   0.475 +-0.133   0.009 +-0.001  0.23 +-0.05
+                            mhgreedy   0.303 +-0.024   0.286 +-0.098   0.014 +-0.003  0.26 +-0.09
+                mhgreedy:budget=true   0.263 +-0.053   0.200 +-0.080   0.015 +-0.003  0.16 +-0.06
+

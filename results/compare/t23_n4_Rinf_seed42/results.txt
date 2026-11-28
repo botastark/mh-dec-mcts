@@ -1,0 +1,31 @@
+swarm_rect IG_BS_Rinf, 4 UAVs: 20 runs x 100 steps (mean +- std over runs; vs the first planner: paired difference +- s.e.; nan = never reached)
+                             planner  steps to 80% cov   to 95%    backfill %   avg MSE vs decmcts:horizon=4,rollout=greedy,stride=2,log_root=true (paired)  final MSE mean alt       stall  stalled incomplete      plan s/step
+decmcts:horizon=4,rollout=greedy,stride=2,log_root=true        16 +-   0     18     2.1 +- 1.4    0.0371 +0.0000 +- 0.0000 ( +0.0%)    0.00003    20.8m   0.0 +- 0.0     0/20       0/20    2.942 +- 0.602
+decmcts:horizon=4,rollout=greedy,stride=2,reward=variance        16 +-   0     18     2.0 +- 0.9    0.0372 +0.0001 +- 0.0002 ( +0.2%)    0.00003    20.9m   0.0 +- 0.0     0/20       0/20    2.869 +- 0.617
+mhmcts:horizon=4,rollout=greedy,stride=2        17 +-   1     21     4.6 +- 1.9    0.0396 +0.0024 +- 0.0003 ( +6.5%)    0.00006    20.6m   0.1 +- 0.2     0/20       0/20    3.917 +- 0.940
+mhmcts:horizon=4,rollout=greedy,stride=2,switch_cov=0.9        17 +-   1     21     4.6 +- 2.0    0.0394 +0.0023 +- 0.0003 ( +6.2%)    0.00003    21.1m   0.1 +- 0.2     0/20       0/20    1.484 +- 0.366
+                            mhgreedy        18 +-   1     31     9.7 +- 1.7    0.0434 +0.0062 +- 0.0003 (+16.8%)    0.00006    21.2m   0.0 +- 0.0     0/20       0/20    0.375 +- 0.116
+                mhgreedy:budget=true        16 +-   1     19     1.6 +- 1.9    0.0373 +0.0001 +- 0.0003 ( +0.3%)    0.00003    21.2m   0.0 +- 0.0     0/20       0/20    0.357 +- 0.106
+              mhgreedy:hl_rollouts=0        16 +-   1     20     1.6 +- 1.9    0.0375 +0.0004 +- 0.0004 ( +1.0%)    0.00003    21.1m   0.0 +- 0.0     0/20       0/20    0.340 +- 0.094
+  mhgreedy:budget=true,hl_rollouts=0        16 +-   1     19     1.6 +- 1.9    0.0373 +0.0001 +- 0.0003 ( +0.3%)    0.00003    21.2m   0.0 +- 0.0     0/20       0/20    0.316 +- 0.113
+
+                     avg MSE per run   median      std  90th pct    worst  stall >= trap  avg MSE of stalled runs
+decmcts:horizon=4,rollout=greedy,stride=2,log_root=true   0.0368   0.0015    0.0389   0.0421          0/20                      nan
+decmcts:horizon=4,rollout=greedy,stride=2,reward=variance   0.0368   0.0016    0.0390   0.0423          0/20                      nan
+mhmcts:horizon=4,rollout=greedy,stride=2   0.0394   0.0015    0.0412   0.0440          0/20                      nan
+mhmcts:horizon=4,rollout=greedy,stride=2,switch_cov=0.9   0.0395   0.0014    0.0410   0.0429          0/20                      nan
+                            mhgreedy   0.0431   0.0014    0.0445   0.0476          0/20                      nan
+                mhgreedy:budget=true   0.0369   0.0024    0.0397   0.0451          0/20                      nan
+              mhgreedy:hl_rollouts=0   0.0373   0.0024    0.0395   0.0455          0/20                      nan
+  mhgreedy:budget=true,hl_rollouts=0   0.0369   0.0024    0.0397   0.0451          0/20                      nan
+
+                                team        overlap   connectivity   misalignment      balance
+decmcts:horizon=4,rollout=greedy,stride=2,log_root=true   0.166 +-0.048   1.000 +-0.000   0.000 +-0.000  0.05 +-0.04
+decmcts:horizon=4,rollout=greedy,stride=2,reward=variance   0.173 +-0.057   1.000 +-0.000   0.000 +-0.000  0.04 +-0.02
+mhmcts:horizon=4,rollout=greedy,stride=2   0.182 +-0.056   1.000 +-0.000   0.000 +-0.000  0.09 +-0.03
+mhmcts:horizon=4,rollout=greedy,stride=2,switch_cov=0.9   0.228 +-0.051   1.000 +-0.000   0.000 +-0.000  0.08 +-0.04
+                            mhgreedy   0.242 +-0.038   1.000 +-0.000   0.000 +-0.000  0.10 +-0.03
+                mhgreedy:budget=true   0.232 +-0.071   1.000 +-0.000   0.000 +-0.000  0.07 +-0.06
+              mhgreedy:hl_rollouts=0   0.236 +-0.064   1.000 +-0.000   0.000 +-0.000  0.06 +-0.06
+  mhgreedy:budget=true,hl_rollouts=0   0.232 +-0.071   1.000 +-0.000   0.000 +-0.000  0.07 +-0.06
+

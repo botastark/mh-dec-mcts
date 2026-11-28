@@ -1,0 +1,7 @@
+pierdicca_fig4 sharing none, range None, 1 UAV: 20 runs x 100 steps (mean +- std over runs; vs the first planner: paired difference +- s.e.; nan = never reached)
+                             planner  steps to 80% cov   to 95%    backfill %   avg MSE             vs ig (paired)  final MSE mean alt       stall  stalled incomplete      plan s/step
+                                  ig        21 +-   6     33    18.4 +- 14.1    0.2422 +0.0000 +- 0.0000 ( +0.0%)    0.24868    21.7m   2.2 +- 4.7     1/20       0/20    0.075 +- 0.015
+
+                     avg MSE per run   median      std  90th pct    worst  stall >= trap  avg MSE of stalled runs
+                                  ig   0.2479   0.0240    0.2655   0.2684          1/20                   0.2585
+

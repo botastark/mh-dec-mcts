@@ -509,7 +509,8 @@ class MHGreedy:
             if w and ig[actions[a]] < ig_best - self.tie_eps:
                 changed += 1  # not a move IG (IGd) alone would have taken
             predicted[a], decided[a] = lat.step(poses[a], actions[a]), True
-        self.g2_changed.append(changed / n)
+        if w:
+            self.g2_changed.append(changed / n)
         return actions
 
     def _g2(self, r: int, belief, pose: Pose, others: list[Robot], budget) -> dict[str, float]:

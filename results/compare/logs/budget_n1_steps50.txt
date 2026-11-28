@@ -1,0 +1,183 @@
+swarm_rect: 8 conditions x 20 runs x 50 steps on 30 processes
+[  1/160   1%  0m09s elapsed, ~0m42s left + untimed: mhgreedy:budget=true,g2_weight=0.5|n=1|sharing=BM|range=5|setting=IGd_BM_R5, mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5, mhgreedy:budget=true,hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5, ... (7 in all)]  greedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  2: avg MSE 0.1872, final 0.1171, stall   9        , 0.16 s/step
+[  2/160   1%  0m10s elapsed, ~0m43s left + untimed: mhgreedy:budget=true,g2_weight=0.5|n=1|sharing=BM|range=5|setting=IGd_BM_R5, mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5, mhgreedy:budget=true,hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5, ... (7 in all)]  greedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  1: avg MSE 0.1727, final 0.0811, stall   7        , 0.17 s/step
+[  3/160   2%  0m10s elapsed, ~0m43s left + untimed: mhgreedy:budget=true,g2_weight=0.5|n=1|sharing=BM|range=5|setting=IGd_BM_R5, mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5, mhgreedy:budget=true,hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5, ... (7 in all)]  greedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  0: avg MSE 0.1752, final 0.0857, stall   7        , 0.17 s/step
+[  4/160   2%  0m11s elapsed, ~0m44s left + untimed: mhgreedy:budget=true,g2_weight=0.5|n=1|sharing=BM|range=5|setting=IGd_BM_R5, mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5, mhgreedy:budget=true,hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5, ... (7 in all)]  greedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  3: avg MSE 0.1729, final 0.0815, stall   7        , 0.19 s/step
+[  5/160   3%  0m13s elapsed, ~0m49s left + untimed: mhgreedy:budget=true,g2_weight=0.5|n=1|sharing=BM|range=5|setting=IGd_BM_R5, mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5, mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5, ... (6 in all)]  mhgreedy:budget=true,hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  2: avg MSE 0.1873, final 0.1172, stall   9        , 0.24 s/step
+[  6/160   4%  0m14s elapsed, ~0m53s left + untimed: mhgreedy:budget=true,g2_weight=0.5|n=1|sharing=BM|range=5|setting=IGd_BM_R5, mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5, mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5, ... (5 in all)]  mhgreedy:budget=true|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  0: avg MSE 0.1849, final 0.1116, stall   7        , 0.26 s/step
+[  7/160   4%  0m14s elapsed, ~0m54s left + untimed: mhgreedy:budget=true,g2_weight=0.5|n=1|sharing=BM|range=5|setting=IGd_BM_R5, mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5, mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5, ... (5 in all)]  mhgreedy:budget=true,hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  0: avg MSE 0.1881, final 0.1208, stall   7        , 0.25 s/step
+[  8/160   5%  0m14s elapsed, ~0m56s left + untimed: mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5, mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5, mhgreedy:hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5, ... (4 in all)]  mhgreedy:budget=true,g2_weight=0.5|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  0: avg MSE 0.1850, final 0.1176, stall   7        , 0.25 s/step
+[  9/160   6%  0m14s elapsed, ~0m58s left + untimed: mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5, mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5, mhgreedy:hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5]  mhgreedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  3: avg MSE 0.1755, final 0.0950, stall   7        , 0.25 s/step
+[ 10/160   6%  0m14s elapsed, ~0m59s left + untimed: mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5, mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5]  mhgreedy:hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  0: avg MSE 0.1819, final 0.0955, stall   7        , 0.26 s/step
+[ 11/160   7%  0m15s elapsed, ~0m59s left + untimed: mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5, mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5]  mhgreedy:budget=true,g2_weight=0.5|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  1: avg MSE 0.1778, final 0.0929, stall   7        , 0.27 s/step
+[ 12/160   8%  0m15s elapsed, ~1m01s left + untimed: mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5]  mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  2: avg MSE 0.1862, final 0.1159, stall   9        , 0.27 s/step
+[ 13/160   8%  0m15s elapsed, ~1m01s left + untimed: mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5]  mhgreedy:hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  2: avg MSE 0.1808, final 0.0939, stall   9        , 0.27 s/step
+[ 14/160   9%  0m15s elapsed, ~1m02s left]  mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  0: avg MSE 0.1859, final 0.1110, stall   7        , 0.27 s/step
+[ 15/160   9%  0m15s elapsed, ~1m01s left]  mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  2: avg MSE 0.1859, final 0.1129, stall   9        , 0.27 s/step
+[ 16/160  10%  0m15s elapsed, ~1m00s left]  greedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  4: avg MSE 0.1941, final 0.1409, stall  12        , 0.08 s/step
+[ 17/160  11%  0m15s elapsed, ~1m00s left]  mhgreedy:budget=true,hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  3: avg MSE 0.1766, final 0.0895, stall   7        , 0.27 s/step
+[ 18/160  11%  0m15s elapsed, ~1m00s left]  mhgreedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  2: avg MSE 0.1884, final 0.1248, stall   9        , 0.28 s/step
+[ 19/160  12%  0m15s elapsed, ~1m00s left]  mhgreedy:budget=true,g2_weight=0.5|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  2: avg MSE 0.1857, final 0.1111, stall   9        , 0.28 s/step
+[ 20/160  12%  0m15s elapsed, ~1m00s left]  mhgreedy:budget=true|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  2: avg MSE 0.1859, final 0.1129, stall   9        , 0.28 s/step
+[ 21/160  13%  0m15s elapsed, ~0m59s left]  mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  1: avg MSE 0.1810, final 0.0995, stall  14        , 0.28 s/step
+[ 22/160  14%  0m15s elapsed, ~0m59s left]  mhgreedy:hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  1: avg MSE 0.1728, final 0.0813, stall   7        , 0.28 s/step
+[ 23/160  14%  0m15s elapsed, ~0m59s left]  mhgreedy:budget=true|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  3: avg MSE 0.1805, final 0.1092, stall   5        , 0.28 s/step
+[ 24/160  15%  0m15s elapsed, ~0m58s left]  mhgreedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  0: avg MSE 0.1846, final 0.1222, stall   7        , 0.28 s/step
+[ 25/160  16%  0m16s elapsed, ~0m58s left]  mhgreedy:budget=true,hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  1: avg MSE 0.1703, final 0.0832, stall   7        , 0.29 s/step
+[ 26/160  16%  0m16s elapsed, ~0m58s left]  mhgreedy:hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  3: avg MSE 0.1733, final 0.0820, stall   7        , 0.28 s/step
+[ 27/160  17%  0m16s elapsed, ~0m58s left]  mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  0: avg MSE 0.1851, final 0.1124, stall   7        , 0.29 s/step
+[ 28/160  18%  0m16s elapsed, ~0m57s left]  mhgreedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  1: avg MSE 0.1814, final 0.1075, stall   7        , 0.29 s/step
+[ 29/160  18%  0m16s elapsed, ~0m57s left]  mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  1: avg MSE 0.1831, final 0.1069, stall   7        , 0.29 s/step
+[ 30/160  19%  0m16s elapsed, ~0m56s left]  mhgreedy:budget=true,g2_weight=0.5|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  3: avg MSE 0.1805, final 0.1092, stall   5        , 0.12 s/step
+[ 31/160  19%  0m16s elapsed, ~0m55s left]  mhgreedy:budget=true|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  1: avg MSE 0.1811, final 0.0950, stall   7        , 0.29 s/step
+[ 32/160  20%  0m16s elapsed, ~0m54s left]  mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  3: avg MSE 0.1809, final 0.1107, stall   5        , 0.11 s/step
+[ 33/160  21%  0m16s elapsed, ~0m53s left]  mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  3: avg MSE 0.1798, final 0.0906, stall   9        , 0.30 s/step
+[ 34/160  21%  0m23s elapsed, ~0m53s left]  greedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  6: avg MSE 0.1720, final 0.0816, stall   7        , 0.13 s/step
+[ 35/160  22%  0m23s elapsed, ~0m53s left]  greedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  5: avg MSE 0.1731, final 0.0823, stall   7        , 0.15 s/step
+[ 36/160  22%  0m27s elapsed, ~0m52s left]  mhgreedy:budget=true,hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  5: avg MSE 0.1799, final 0.1022, stall   7        , 0.22 s/step
+[ 37/160  23%  0m27s elapsed, ~0m51s left]  mhgreedy:budget=true|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  4: avg MSE 0.1853, final 0.1095, stall  14        , 0.25 s/step
+[ 38/160  24%  0m27s elapsed, ~0m51s left]  mhgreedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  4: avg MSE 0.1862, final 0.1293, stall  12        , 0.31 s/step
+[ 39/160  24%  0m27s elapsed, ~0m51s left]  mhgreedy:budget=true,g2_weight=0.5|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  4: avg MSE 0.1835, final 0.1036, stall  14        , 0.24 s/step
+[ 40/160  25%  0m27s elapsed, ~0m51s left]  greedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  7: avg MSE 0.1725, final 0.0811, stall   7        , 0.20 s/step
+[ 41/160  26%  0m27s elapsed, ~0m50s left]  mhgreedy:budget=true,hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  4: avg MSE 0.1907, final 0.1137, stall  12        , 0.25 s/step
+[ 42/160  26%  0m28s elapsed, ~0m50s left]  mhgreedy:hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  4: avg MSE 0.1889, final 0.1094, stall  12        , 0.27 s/step
+[ 43/160  27%  0m29s elapsed, ~0m49s left]  mhgreedy:budget=true|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  5: avg MSE 0.1812, final 0.1019, stall   7        , 0.26 s/step
+[ 44/160  28%  0m29s elapsed, ~0m49s left]  mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  4: avg MSE 0.1834, final 0.1053, stall  14        , 0.27 s/step
+[ 45/160  28%  0m29s elapsed, ~0m48s left]  mhgreedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  5: avg MSE 0.1745, final 0.0924, stall   7        , 0.27 s/step
+[ 46/160  29%  0m29s elapsed, ~0m48s left]  mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  4: avg MSE 0.1833, final 0.1084, stall  14        , 0.28 s/step
+[ 47/160  29%  0m29s elapsed, ~0m48s left]  mhgreedy:budget=true,g2_weight=0.5|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  5: avg MSE 0.1812, final 0.1019, stall   7        , 0.26 s/step
+[ 48/160  30%  0m30s elapsed, ~0m47s left]  mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  6: avg MSE 0.1854, final 0.1117, stall   7        , 0.25 s/step
+[ 49/160  31%  0m30s elapsed, ~0m47s left]  mhgreedy:hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  5: avg MSE 0.1731, final 0.0823, stall   7        , 0.27 s/step
+[ 50/160  31%  0m30s elapsed, ~0m46s left]  mhgreedy:budget=true|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  6: avg MSE 0.1854, final 0.1117, stall   7        , 0.27 s/step
+[ 51/160  32%  0m30s elapsed, ~0m46s left]  mhgreedy:budget=true,g2_weight=0.5|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  7: avg MSE 0.1792, final 0.1148, stall   8        , 0.26 s/step
+[ 52/160  32%  0m31s elapsed, ~0m46s left]  mhgreedy:hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  7: avg MSE 0.1716, final 0.0807, stall   7        , 0.27 s/step
+[ 53/160  33%  0m31s elapsed, ~0m45s left]  mhgreedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  6: avg MSE 0.1843, final 0.1159, stall   8        , 0.28 s/step
+[ 54/160  34%  0m31s elapsed, ~0m45s left]  mhgreedy:budget=true,hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  6: avg MSE 0.1679, final 0.0663, stall   7        , 0.28 s/step
+[ 55/160  34%  0m31s elapsed, ~0m44s left]  mhgreedy:budget=true,g2_weight=0.5|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  6: avg MSE 0.1854, final 0.1117, stall   7        , 0.28 s/step
+[ 56/160  35%  0m31s elapsed, ~0m44s left]  mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  5: avg MSE 0.1723, final 0.0816, stall  10        , 0.30 s/step
+[ 57/160  36%  0m31s elapsed, ~0m44s left]  mhgreedy:hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  6: avg MSE 0.1725, final 0.0821, stall   7        , 0.29 s/step
+[ 58/160  36%  0m31s elapsed, ~0m43s left]  mhgreedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  7: avg MSE 0.1853, final 0.1178, stall   7        , 0.28 s/step
+[ 59/160  37%  0m31s elapsed, ~0m43s left]  mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  6: avg MSE 0.1731, final 0.0817, stall  12        , 0.29 s/step
+[ 60/160  38%  0m32s elapsed, ~0m42s left]  mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  5: avg MSE 0.1816, final 0.1075, stall   7        , 0.30 s/step
+[ 61/160  38%  0m32s elapsed, ~0m42s left]  mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  7: avg MSE 0.1744, final 0.0827, stall   7        , 0.29 s/step
+[ 62/160  39%  0m32s elapsed, ~0m42s left]  mhgreedy:budget=true|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  7: avg MSE 0.1734, final 0.0853, stall   7        , 0.30 s/step
+[ 63/160  39%  0m32s elapsed, ~0m41s left]  greedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  8: avg MSE 0.1746, final 0.0882, stall   7        , 0.15 s/step
+[ 64/160  40%  0m33s elapsed, ~0m41s left]  mhgreedy:budget=true,hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  7: avg MSE 0.1704, final 0.0686, stall   7        , 0.31 s/step
+[ 65/160  41%  0m37s elapsed, ~0m41s left]  mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  7: avg MSE 0.1734, final 0.0853, stall   7        , 0.25 s/step
+[ 66/160  41%  0m37s elapsed, ~0m40s left]  greedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  9: avg MSE 0.1878, final 0.1139, stall   7        , 0.15 s/step
+[ 67/160  42%  0m40s elapsed, ~0m40s left]  greedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 11: avg MSE 0.1863, final 0.1065, stall  11        , 0.15 s/step
+[ 68/160  42%  0m40s elapsed, ~0m40s left]  mhgreedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  8: avg MSE 0.1814, final 0.1005, stall   7        , 0.25 s/step
+[ 69/160  43%  0m41s elapsed, ~0m39s left]  greedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 10: avg MSE 0.1730, final 0.0823, stall   7        , 0.19 s/step
+[ 70/160  44%  0m41s elapsed, ~0m39s left]  mhgreedy:hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  8: avg MSE 0.1738, final 0.0839, stall   7        , 0.25 s/step
+[ 71/160  44%  0m41s elapsed, ~0m38s left]  mhgreedy:budget=true|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  8: avg MSE 0.1888, final 0.1264, stall   7        , 0.25 s/step
+[ 72/160  45%  0m42s elapsed, ~0m38s left]  mhgreedy:budget=true,hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  9: avg MSE 0.1876, final 0.1126, stall   7        , 0.22 s/step
+[ 73/160  46%  0m42s elapsed, ~0m37s left]  mhgreedy:budget=true,g2_weight=0.5|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  8: avg MSE 0.1876, final 0.1174, stall   7        , 0.27 s/step
+[ 74/160  46%  0m43s elapsed, ~0m37s left]  mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  8: avg MSE 0.1895, final 0.1218, stall   7        , 0.28 s/step
+[ 75/160  47%  0m44s elapsed, ~0m37s left]  mhgreedy:hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  9: avg MSE 0.1876, final 0.1122, stall   7        , 0.26 s/step
+[ 76/160  48%  0m44s elapsed, ~0m36s left]  mhgreedy:budget=true,hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  8: avg MSE 0.1815, final 0.0965, stall   7        , 0.31 s/step
+[ 77/160  48%  0m44s elapsed, ~0m36s left]  mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  8: avg MSE 0.1785, final 0.0954, stall  13        , 0.31 s/step
+[ 78/160  49%  0m44s elapsed, ~0m35s left]  mhgreedy:budget=true,g2_weight=0.5|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 10: avg MSE 0.1848, final 0.1066, stall   7        , 0.24 s/step
+[ 79/160  49%  0m44s elapsed, ~0m35s left]  mhgreedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  9: avg MSE 0.1782, final 0.1036, stall   7        , 0.28 s/step
+[ 80/160  50%  0m44s elapsed, ~0m35s left]  mhgreedy:budget=true,g2_weight=0.5|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  9: avg MSE 0.1752, final 0.0822, stall   7        , 0.27 s/step
+[ 81/160  51%  0m44s elapsed, ~0m34s left]  mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  9: avg MSE 0.1755, final 0.0857, stall  10        , 0.28 s/step
+[ 82/160  51%  0m45s elapsed, ~0m34s left]  mhgreedy:hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 10: avg MSE 0.1730, final 0.0823, stall   7        , 0.25 s/step
+[ 83/160  52%  0m45s elapsed, ~0m33s left]  mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 10: avg MSE 0.1852, final 0.1150, stall   7        , 0.26 s/step
+[ 84/160  52%  0m45s elapsed, ~0m33s left]  mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 10: avg MSE 0.1848, final 0.1107, stall   7        , 0.26 s/step
+[ 85/160  53%  0m46s elapsed, ~0m32s left]  mhgreedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 10: avg MSE 0.1761, final 0.0952, stall   6        , 0.28 s/step
+[ 86/160  54%  0m46s elapsed, ~0m32s left]  mhgreedy:budget=true|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  9: avg MSE 0.1733, final 0.0912, stall   7        , 0.31 s/step
+[ 87/160  54%  0m46s elapsed, ~0m31s left]  mhgreedy:budget=true|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 10: avg MSE 0.1846, final 0.1061, stall   7        , 0.28 s/step
+[ 88/160  55%  0m46s elapsed, ~0m31s left]  mhgreedy:hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 11: avg MSE 0.1862, final 0.1083, stall  11        , 0.26 s/step
+[ 89/160  56%  0m46s elapsed, ~0m30s left]  mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run  9: avg MSE 0.1800, final 0.0982, stall   7        , 0.30 s/step
+[ 90/160  56%  0m47s elapsed, ~0m30s left]  mhgreedy:budget=true|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 11: avg MSE 0.1790, final 0.0977, stall  12        , 0.27 s/step
+[ 91/160  57%  0m47s elapsed, ~0m30s left]  mhgreedy:budget=true,hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 10: avg MSE 0.1688, final 0.0787, stall   7        , 0.29 s/step
+[ 92/160  58%  0m47s elapsed, ~0m29s left]  mhgreedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 11: avg MSE 0.1856, final 0.1147, stall  11        , 0.28 s/step
+[ 93/160  58%  0m47s elapsed, ~0m29s left]  mhgreedy:budget=true,hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 11: avg MSE 0.1764, final 0.0915, stall  11        , 0.28 s/step
+[ 94/160  59%  0m49s elapsed, ~0m28s left]  mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 11: avg MSE 0.1783, final 0.0844, stall  10        , 0.30 s/step
+[ 95/160  59%  0m49s elapsed, ~0m28s left]  greedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 12: avg MSE 0.1732, final 0.0845, stall   6        , 0.16 s/step
+[ 96/160  60%  0m50s elapsed, ~0m27s left]  mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 11: avg MSE 0.1830, final 0.0990, stall  12        , 0.24 s/step
+[ 97/160  61%  0m51s elapsed, ~0m27s left]  greedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 13: avg MSE 0.1761, final 0.0945, stall   7        , 0.12 s/step
+[ 98/160  61%  0m52s elapsed, ~0m27s left]  mhgreedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 12: avg MSE 0.1757, final 0.0974, stall   5        , 0.21 s/step
+[ 99/160  62%  0m53s elapsed, ~0m26s left]  mhgreedy:budget=true,g2_weight=0.5|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 11: avg MSE 0.1734, final 0.0780, stall  12        , 0.30 s/step
+[100/160  62%  0m54s elapsed, ~0m26s left]  mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 12: avg MSE 0.1795, final 0.0976, stall   5        , 0.22 s/step
+[101/160  63%  0m54s elapsed, ~0m26s left]  greedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 14: avg MSE 0.1715, final 0.0807, stall   7        , 0.15 s/step
+[102/160  64%  0m55s elapsed, ~0m25s left]  mhgreedy:hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 12: avg MSE 0.1734, final 0.0814, stall   5        , 0.26 s/step
+[103/160  64%  0m55s elapsed, ~0m25s left]  mhgreedy:budget=true|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 12: avg MSE 0.1795, final 0.0982, stall   5        , 0.27 s/step
+[104/160  65%  0m56s elapsed, ~0m24s left]  greedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 15: avg MSE 0.1900, final 0.1307, stall  12        , 0.16 s/step
+[105/160  66%  0m56s elapsed, ~0m24s left]  mhgreedy:budget=true,hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 12: avg MSE 0.1744, final 0.0834, stall   5        , 0.29 s/step
+[106/160  66%  0m57s elapsed, ~0m24s left]  mhgreedy:budget=true,g2_weight=0.5|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 12: avg MSE 0.1789, final 0.0966, stall   5        , 0.28 s/step
+[107/160  67%  0m57s elapsed, ~0m23s left]  mhgreedy:budget=true,g2_weight=0.5|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 13: avg MSE 0.1852, final 0.1169, stall   7        , 0.23 s/step
+[108/160  68%  0m57s elapsed, ~0m23s left]  mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 13: avg MSE 0.1856, final 0.1208, stall   7        , 0.24 s/step
+[109/160  68%  0m58s elapsed, ~0m22s left]  mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 12: avg MSE 0.1848, final 0.1215, stall   5        , 0.28 s/step
+[110/160  69%  0m58s elapsed, ~0m22s left]  mhgreedy:budget=true,hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 13: avg MSE 0.1765, final 0.0913, stall   7        , 0.26 s/step
+[111/160  69%  0m59s elapsed, ~0m21s left]  mhgreedy:budget=true|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 13: avg MSE 0.1855, final 0.1201, stall   7        , 0.27 s/step
+[112/160  70%  0m59s elapsed, ~0m21s left]  mhgreedy:hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 13: avg MSE 0.1789, final 0.0997, stall   7        , 0.27 s/step
+[113/160  71%  0m59s elapsed, ~0m20s left]  mhgreedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 13: avg MSE 0.1804, final 0.1079, stall   7        , 0.28 s/step
+[114/160  71%  1m00s elapsed, ~0m20s left]  mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 13: avg MSE 0.1817, final 0.1073, stall   8        , 0.28 s/step
+[115/160  72%  1m00s elapsed, ~0m19s left]  mhgreedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 14: avg MSE 0.1786, final 0.1014, stall   7        , 0.26 s/step
+[116/160  72%  1m01s elapsed, ~0m19s left]  mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 14: avg MSE 0.1792, final 0.0960, stall   7        , 0.27 s/step
+[117/160  73%  1m01s elapsed, ~0m19s left]  mhgreedy:hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 14: avg MSE 0.1739, final 0.0830, stall   7        , 0.28 s/step
+[118/160  74%  1m01s elapsed, ~0m18s left]  mhgreedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 15: avg MSE 0.1886, final 0.1192, stall  11        , 0.27 s/step
+[119/160  74%  1m01s elapsed, ~0m18s left]  mhgreedy:budget=true,hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 14: avg MSE 0.1745, final 0.0907, stall   7        , 0.28 s/step
+[120/160  75%  1m01s elapsed, ~0m17s left]  mhgreedy:hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 15: avg MSE 0.1898, final 0.1228, stall  12        , 0.24 s/step
+[121/160  76%  1m01s elapsed, ~0m17s left]  mhgreedy:budget=true,hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 15: avg MSE 0.1898, final 0.1228, stall  12        , 0.23 s/step
+[122/160  76%  1m01s elapsed, ~0m16s left]  greedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 16: avg MSE 0.1726, final 0.0812, stall   7        , 0.16 s/step
+[123/160  77%  1m02s elapsed, ~0m16s left]  mhgreedy:budget=true|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 15: avg MSE 0.1798, final 0.0954, stall  12        , 0.27 s/step
+[124/160  78%  1m02s elapsed, ~0m16s left]  mhgreedy:budget=true|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 14: avg MSE 0.1728, final 0.0809, stall   7        , 0.30 s/step
+[125/160  78%  1m02s elapsed, ~0m15s left]  mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 14: avg MSE 0.1728, final 0.0809, stall   7        , 0.29 s/step
+[126/160  79%  1m03s elapsed, ~0m15s left]  mhgreedy:budget=true,g2_weight=0.5|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 14: avg MSE 0.1717, final 0.0769, stall   7        , 0.30 s/step
+[127/160  79%  1m05s elapsed, ~0m14s left]  mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 15: avg MSE 0.1869, final 0.1187, stall  12        , 0.24 s/step
+[128/160  80%  1m05s elapsed, ~0m14s left]  greedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 17: avg MSE 0.1851, final 0.0991, stall   9        , 0.15 s/step
+[129/160  81%  1m06s elapsed, ~0m14s left]  mhgreedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 16: avg MSE 0.1768, final 0.1027, stall   7        , 0.22 s/step
+[130/160  81%  1m06s elapsed, ~0m13s left]  mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 15: avg MSE 0.1756, final 0.0928, stall  12        , 0.29 s/step
+[131/160  82%  1m07s elapsed, ~0m13s left]  mhgreedy:budget=true|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 16: avg MSE 0.1841, final 0.1083, stall   7        , 0.24 s/step
+[132/160  82%  1m07s elapsed, ~0m13s left]  mhgreedy:budget=true,g2_weight=0.5|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 15: avg MSE 0.1796, final 0.0949, stall  12        , 0.30 s/step
+[133/160  83%  1m08s elapsed, ~0m13s left]  greedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 18: avg MSE 0.1724, final 0.0819, stall   7        , 0.15 s/step
+[134/160  84%  1m09s elapsed, ~0m13s left]  mhgreedy:hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 16: avg MSE 0.1768, final 0.0977, stall   7        , 0.26 s/step
+[135/160  84%  1m09s elapsed, ~0m13s left]  mhgreedy:budget=true,hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 16: avg MSE 0.1721, final 0.0863, stall   7        , 0.25 s/step
+[136/160  85%  1m09s elapsed, ~0m13s left]  mhgreedy:budget=true,g2_weight=0.5|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 16: avg MSE 0.1841, final 0.1083, stall   7        , 0.24 s/step
+[137/160  86%  1m10s elapsed, ~0m13s left]  mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 16: avg MSE 0.1832, final 0.1023, stall   7        , 0.26 s/step
+[138/160  86%  1m10s elapsed, ~0m13s left]  mhgreedy:hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 17: avg MSE 0.1897, final 0.1135, stall   9        , 0.22 s/step
+[139/160  87%  1m10s elapsed, ~0m13s left]  greedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 19: avg MSE 0.1730, final 0.0835, stall   6        , 0.15 s/step
+[140/160  88%  1m11s elapsed, ~0m13s left]  mhgreedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 17: avg MSE 0.1853, final 0.1119, stall   9        , 0.24 s/step
+[141/160  88%  1m11s elapsed, ~0m13s left]  mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 16: avg MSE 0.1820, final 0.1013, stall   7        , 0.27 s/step
+[142/160  89%  1m12s elapsed, ~0m13s left]  mhgreedy:budget=true,g2_weight=0.5|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 17: avg MSE 0.1776, final 0.0929, stall   9        , 0.24 s/step
+[143/160  89%  1m12s elapsed, ~0m13s left]  mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 17: avg MSE 0.1803, final 0.0956, stall   9        , 0.24 s/step
+[144/160  90%  1m12s elapsed, ~0m13s left]  mhgreedy:hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 18: avg MSE 0.1734, final 0.0848, stall   7        , 0.19 s/step
+[145/160  91%  1m12s elapsed, ~0m13s left]  mhgreedy:budget=true,hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 17: avg MSE 0.1745, final 0.0824, stall   9        , 0.26 s/step
+[146/160  91%  1m12s elapsed, ~0m13s left]  mhgreedy:budget=true|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 17: avg MSE 0.1819, final 0.0994, stall   9        , 0.27 s/step
+[147/160  92%  1m13s elapsed, ~0m13s left]  mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 17: avg MSE 0.1818, final 0.0986, stall   9        , 0.25 s/step
+[148/160  92%  1m13s elapsed, ~0m13s left]  mhgreedy:budget=true,g2_weight=0.5|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 18: avg MSE 0.1809, final 0.1058, stall   7        , 0.21 s/step
+[149/160  93%  1m13s elapsed, ~0m13s left]  mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 18: avg MSE 0.1804, final 0.1033, stall   7        , 0.21 s/step
+[150/160  94%  1m13s elapsed, ~0m13s left]  mhgreedy:budget=true|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 19: avg MSE 0.1839, final 0.1161, stall   6        , 0.19 s/step
+[151/160  94%  1m13s elapsed, ~0m13s left]  mhgreedy:budget=true|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 18: avg MSE 0.1808, final 0.1053, stall   7        , 0.22 s/step
+[152/160  95%  1m13s elapsed, ~0m13s left]  mhgreedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 18: avg MSE 0.1851, final 0.1377, stall  12        , 0.22 s/step
+[153/160  96%  1m13s elapsed, ~0m13s left]  mhgreedy:budget=true,hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 19: avg MSE 0.1831, final 0.1057, stall   6        , 0.14 s/step
+[154/160  96%  1m13s elapsed, ~0m13s left]  mhgreedy:hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 19: avg MSE 0.1730, final 0.0835, stall   6        , 0.19 s/step
+[155/160  97%  1m13s elapsed, ~0m13s left]  mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 18: avg MSE 0.1786, final 0.1004, stall   7        , 0.21 s/step
+[156/160  98%  1m13s elapsed, ~0m13s left]  mhgreedy|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 19: avg MSE 0.1746, final 0.0915, stall   6        , 0.21 s/step
+[157/160  98%  1m13s elapsed, ~0m13s left]  mhgreedy:budget=true,hl_rollouts=0|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 18: avg MSE 0.1702, final 0.0808, stall   7        , 0.22 s/step
+[158/160  99%  1m13s elapsed, ~0m13s left]  mhgreedy:budget=true,g2_weight=0.5|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 19: avg MSE 0.1793, final 0.0906, stall   6        , 0.14 s/step
+[159/160  99%  1m13s elapsed, ~0m13s left]  mhgreedy:budget=true,hl_rollouts=30|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 19: avg MSE 0.1838, final 0.1160, stall   6        , 0.14 s/step
+[160/160 100%  1m13s elapsed, ~0m00s left]  mhgreedy:budget=true,g2_weight=2|n=1|sharing=BM|range=5|setting=IGd_BM_R5 run 19: avg MSE 0.1843, final 0.1144, stall   6        , 0.13 s/step
+swarm_rect IGd_BM_R5, 1 UAV: 20 runs x 50 steps (mean +- std over runs; vs the first planner: paired difference +- s.e.; nan = never reached)
+                             planner  steps to 80% cov   to 95%    backfill %   avg MSE         vs greedy (paired)  final MSE mean alt       stall  stalled incomplete      plan s/step
+                              greedy       nan +- nan    nan    11.1 +- 3.8    0.1778 +0.0000 +- 0.0000 ( +0.0%)    0.09392    19.4m   7.8 +- 1.8     0/20      20/20    0.035 +- 0.008
+                            mhgreedy       nan +- nan    nan    12.1 +- 4.2    0.1813 +0.0035 +- 0.0013 ( +2.0%)    0.10943    20.5m   8.0 +- 2.0     0/20      20/20    0.138 +- 0.015
+                mhgreedy:budget=true       nan +- nan    nan     7.0 +- 5.1    0.1816 +0.0038 +- 0.0019 ( +2.1%)    0.10412    20.4m   7.8 +- 2.3     0/20      20/20    0.140 +- 0.018
+              mhgreedy:hl_rollouts=0       nan +- nan    nan     9.5 +- 2.8    0.1782 +0.0005 +- 0.0006 ( +0.3%)    0.09302    19.4m   7.8 +- 1.8     0/20      20/20    0.129 +- 0.015
+  mhgreedy:budget=true,hl_rollouts=0        47 +-   1    nan     8.7 +- 2.2    0.1780 +0.0003 +- 0.0013 ( +0.1%)    0.09420    20.4m   7.8 +- 1.8     0/20      20/20    0.134 +- 0.024
+ mhgreedy:budget=true,hl_rollouts=30       nan +- nan    nan     8.0 +- 3.5    0.1798 +0.0021 +- 0.0018 ( +1.2%)    0.09762    21.0m   9.2 +- 2.6     0/20      20/20    0.144 +- 0.024
+  mhgreedy:budget=true,g2_weight=0.5        48 +-   1    nan     8.6 +- 5.6    0.1808 +0.0031 +- 0.0020 ( +1.7%)    0.10149    20.2m   7.8 +- 2.3     0/20      20/20    0.130 +- 0.026
+    mhgreedy:budget=true,g2_weight=2       nan +- nan    nan     6.3 +- 3.7    0.1827 +0.0049 +- 0.0017 ( +2.8%)    0.10747    20.7m   7.8 +- 2.3     0/20      20/20    0.134 +- 0.028
+
+                     avg MSE per run   median      std  90th pct    worst  stall >= trap  avg MSE of stalled runs
+                              greedy   0.1731   0.0072    0.1880   0.1941          0/20                      nan
+                            mhgreedy   0.1814   0.0047    0.1864   0.1886          0/20                      nan
+                mhgreedy:budget=true   0.1816   0.0043    0.1856   0.1888          0/20                      nan
+              mhgreedy:hl_rollouts=0   0.1738   0.0065    0.1890   0.1898          0/20                      nan
+  mhgreedy:budget=true,hl_rollouts=0   0.1764   0.0073    0.1883   0.1907          0/20                      nan
+ mhgreedy:budget=true,hl_rollouts=30   0.1801   0.0040    0.1849   0.1859          0/20                      nan
+  mhgreedy:budget=true,g2_weight=0.5   0.1807   0.0042    0.1854   0.1876          0/20                      nan
+    mhgreedy:budget=true,g2_weight=2   0.1832   0.0040    0.1862   0.1895          0/20                      nan
+
+-> results/compare/budget_n1_steps50

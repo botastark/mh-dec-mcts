@@ -9,7 +9,7 @@ import pytest
 
 from mh_dec_mcts.experiment import one_run, run_record
 from mh_dec_mcts.planning.dec_mcts import DecMCTS, DecMCTSConfig
-from mh_dec_mcts.planning.mh_mcts import MHConfig, MHGreedy, MHMCTS, MissionTime, Regions
+from mh_dec_mcts.planning.mh_mcts import MHMCTS, MHConfig, MHGreedy, MissionTime, Regions
 from mh_dec_mcts.planning.objective import PlanGrid, variance
 from mh_dec_mcts.planning.planners import PhaseSwitch, make_planner
 from mh_dec_mcts.scenario import make_scenario

@@ -1,0 +1,21 @@
+swarm_rect IGd_BM_R5, 1 UAV: 20 runs x 100 steps (mean +- std over runs; vs the first planner: paired difference +- s.e.; nan = never reached)
+                             planner  steps to 80% cov   to 95%    backfill %   avg MSE         vs greedy (paired)  final MSE mean alt       stall  stalled incomplete      plan s/step
+                              greedy        56 +-   4     65    34.6 +- 9.0    0.1076 +0.0000 +- 0.0000 ( +0.0%)    0.01707    20.6m  12.5 +- 12.9     3/20       3/20    0.052 +- 0.008
+                            mhgreedy        62 +-   8     75    23.4 +- 6.1    0.1140 +0.0064 +- 0.0035 ( +6.0%)    0.01574    21.8m   8.3 +- 2.2     0/20       0/20    0.150 +- 0.018
+                mhgreedy:budget=true        57 +-   7     86    25.1 +- 4.4    0.1135 +0.0060 +- 0.0036 ( +5.5%)    0.01808    22.9m   7.8 +- 1.9     0/20       1/20    0.166 +- 0.024
+              mhgreedy:hl_rollouts=0        57 +-   4     67    37.1 +- 6.9    0.1037 -0.0039 +- 0.0030 ( -3.6%)    0.00825    20.4m   7.8 +- 1.8     0/20       0/20    0.127 +- 0.022
+  mhgreedy:budget=true,hl_rollouts=0        59 +-   8     78    31.3 +- 9.9    0.1108 +0.0032 +- 0.0035 ( +3.0%)    0.01285    22.1m   8.0 +- 1.7     0/20       0/20    0.154 +- 0.032
+ mhgreedy:budget=true,hl_rollouts=30        58 +-   7     85    24.3 +- 3.9    0.1135 +0.0060 +- 0.0036 ( +5.5%)    0.01968    22.4m   8.4 +- 2.1     0/20       3/20    0.163 +- 0.031
+  mhgreedy:budget=true,g2_weight=0.5        58 +-   6     84    25.8 +- 5.9    0.1127 +0.0051 +- 0.0036 ( +4.7%)    0.01747    22.6m   8.1 +- 2.1     0/20       1/20    0.164 +- 0.028
+    mhgreedy:budget=true,g2_weight=2        58 +-   5     84    23.5 +- 3.7    0.1143 +0.0067 +- 0.0040 ( +6.2%)    0.01932    23.4m   8.8 +- 3.0     1/20       2/20    0.168 +- 0.035
+
+                     avg MSE per run   median      std  90th pct    worst  stall >= trap  avg MSE of stalled runs
+                              greedy   0.0969   0.0191    0.1337   0.1598          3/20                   0.1492
+                            mhgreedy   0.1114   0.0083    0.1239   0.1368          0/20                      nan
+                mhgreedy:budget=true   0.1112   0.0072    0.1210   0.1346          0/20                      nan
+              mhgreedy:hl_rollouts=0   0.0986   0.0084    0.1158   0.1224          0/20                      nan
+  mhgreedy:budget=true,hl_rollouts=0   0.1095   0.0088    0.1198   0.1278          0/20                      nan
+ mhgreedy:budget=true,hl_rollouts=30   0.1124   0.0075    0.1254   0.1335          0/20                      nan
+  mhgreedy:budget=true,g2_weight=0.5   0.1114   0.0069    0.1182   0.1326          0/20                      nan
+    mhgreedy:budget=true,g2_weight=2   0.1133   0.0072    0.1250   0.1313          1/20                   0.1250
+
