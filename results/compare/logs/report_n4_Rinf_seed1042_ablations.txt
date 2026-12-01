@@ -1,2 +1,0 @@
-swarm_rect: 2 conditions x 20 runs x 100 steps on 11 processes
-[  1/40   2%  35m38s elapsed, ~2h06m left + untimed: mhmcts:horizon=4,rollout=greedy,g2_weight=0.5|n=4|sharing=BS|range=32|setting=IG_BS_Rinf]  mhmcts:horizon=4,rollout=greedy,hl_rollouts=0|n=4|sharing=BS|range=32|setting=IG_BS_Rinf run  0: avg MSE 0.0417, final 0.0000, stall   0        , 21.03 s/step

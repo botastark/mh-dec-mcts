@@ -228,6 +228,142 @@ class PhaseSwitch:
         return (self.first if self.switched_at is None else self.then).plan(beliefs, poses, nbrs)
 
 
+class CoverageGuard:
+    """TEMPORARY (strip study, 1 Dec 2026). Wraps a tree planner so every UAV sees the whole field before the
+    mission ends. Each step, per UAV and on its own belief: the unseen cells (belief exactly 0.5, every 4th cell),
+    a greedy set cover of them by looks at altitude level `level`, and a tour through those looks from the UAV's
+    pose (nearest-first, improved by 2-opt). T_cover = steps of that tour (altitude change included);
+    slack = steps left - T_cover.
+      hard: once slack <= margin the UAV stops planning and flies the tour, committed at take-over (looks whose
+            cells have been seen are skipped), so T_cover at take-over bounds the steps it needs.
+      soft: the planner always plans; MH's g2_weight is scaled by 1 + boost * clip(1 - slack / window, 0, 1)
+            (smallest slack over the UAVs), so the pull towards the open regions grows as time runs short.
+    switched_at: the first step any UAV was guarded / boosted (None: never)."""
+
+    def __init__(self, inner, lat, steps: int, margin: int, level: int = 3, mode: str = "hard",
+                 window: int = 30, boost: float = 4.0, ds: int = 4):
+        if mode not in ("hard", "soft"):
+            raise ValueError(f"unknown guard mode '{mode}'")
+        if mode == "soft" and not hasattr(inner, "mh"):
+            raise ValueError("the soft guard scales MH-MCTS's g2_weight: mhmcts only")
+        self.inner, self.lat, self.steps, self.margin, self.ds = inner, lat, steps, margin, ds
+        self.level = min(level, lat.n_alt - 1)
+        self.mode, self.window, self.boost = mode, window, boost
+        self.w0 = inner.mh.g2_weight if mode == "soft" else None
+        self.t, self.switched_at = 0, None
+        self.committed: list[list[tuple[int, int]] | None] = []
+        self.t_cover: list[list[int]] = []  # per step, per UAV (diagnosis)
+        self.weights: list[float] = []  # soft: g2 weight per step (diagnosis)
+        self.boxes = {}  # waypoint (ix, iy) -> footprint at `level` on the every-ds-th-cell grid
+        for ix in range(lat.nx):
+            for iy in range(lat.ny):
+                i0, i1, j0, j1 = lat.footprint(Pose(ix, iy, self.level))
+                self.boxes[(ix, iy)] = (-(-i0 // ds), -(-i1 // ds), -(-j0 // ds), -(-j1 // ds))
+
+    def _unseen(self, belief) -> np.ndarray:
+        return np.asarray(belief)[::self.ds, ::self.ds] == 0.5
+
+    def _cover(self, un: np.ndarray) -> list[tuple[int, int]]:
+        """Waypoints (ix, iy) at `level` whose looks see every unseen cell (greedy set cover)."""
+        un, picks = un.copy(), []
+        while un.any():
+            c = np.zeros((un.shape[0] + 1, un.shape[1] + 1))
+            c[1:, 1:] = un.cumsum(0).cumsum(1)
+            best, arg = 0, None
+            for xy, (i0, i1, j0, j1) in self.boxes.items():
+                n = c[i1, j1] - c[i0, j1] - c[i1, j0] + c[i0, j0]
+                if n > best:
+                    best, arg = n, xy
+            if arg is None:
+                break
+            i0, i1, j0, j1 = self.boxes[arg]
+            un[i0:i1, j0:j1] = False
+            picks.append(arg)
+        return picks
+
+    @staticmethod
+    def _length(start, order) -> int:
+        xy, total = start, 0
+        for p in order:
+            total += abs(p[0] - xy[0]) + abs(p[1] - xy[1])
+            xy = p
+        return total
+
+    def _tour(self, pose, picks) -> tuple[int, list[tuple[int, int]]]:
+        """Steps and order of a tour through picks from pose: nearest-first, then 2-opt (open path)."""
+        start, left, order = (pose.ix, pose.iy), list(picks), []
+        xy = start
+        while left:
+            k = int(np.argmin([abs(a - xy[0]) + abs(b - xy[1]) for a, b in left]))
+            xy = left.pop(k)
+            order.append(xy)
+        best, improved = self._length(start, order), True
+        while improved:
+            improved = False
+            for i in range(len(order) - 1):
+                for j in range(i + 1, len(order)):
+                    cand = order[:i] + order[i:j + 1][::-1] + order[j + 1:]
+                    if (L := self._length(start, cand)) < best:
+                        order, best, improved = cand, L, True
+        return best + abs(pose.k - self.level), order
+
+    def _move(self, pose, target) -> str:
+        """One step towards target at `level`: altitude first, then along the axis with more to go."""
+        if pose.k != self.level:
+            return "up" if pose.k < self.level else "down"
+        dx, dy = target[0] - pose.ix, target[1] - pose.iy
+        if dx == 0 and dy == 0:
+            return "hover"
+        want = [(abs(dx), (int(np.sign(dx)), 0)), (abs(dy), (0, int(np.sign(dy))))]
+        for d, (sx, sy) in sorted(want, reverse=True):
+            if d == 0:
+                continue
+            for a in self.lat.admissible(pose):
+                q = self.lat.step(pose, a)
+                if (q.ix - pose.ix, q.iy - pose.iy, q.k - pose.k) == (sx, sy, 0):
+                    return a
+        return "hover"
+
+    def plan(self, beliefs, poses, nbrs) -> list[str]:
+        n = len(poses)
+        if not self.committed:
+            self.committed = [None] * n
+        left = self.steps - self.t  # steps still to fly, this one included
+        own, tc = [None] * n, []
+        for a in range(n):
+            un = self._unseen(beliefs[a])
+            if self.committed[a] is not None:  # hard, taken over: follow the committed tour
+                todo = [p for p in self.committed[a] if un[slice(*self.boxes[p][:2]), slice(*self.boxes[p][2:])].any()]
+                if not todo and un.any():  # cells left that the committed looks miss: commit a new tour
+                    todo = self._tour(poses[a], self._cover(un))[1]
+                self.committed[a] = todo or None
+                tc.append(self._length((poses[a].ix, poses[a].iy), todo) + abs(poses[a].k - self.level) if todo else 0)
+                if todo:
+                    own[a] = self._move(poses[a], todo[0])
+                continue
+            picks = self._cover(un) if un.any() else []
+            steps, order = self._tour(poses[a], picks) if picks else (0, [])
+            tc.append(steps)
+            if self.mode == "hard" and picks and left - steps <= self.margin:
+                self.committed[a] = order
+                own[a] = self._move(poses[a], order[0])
+        self.t_cover.append(tc)
+        if self.mode == "soft":
+            slack = min(left - s for s in tc)
+            factor = 1.0 + self.boost * float(np.clip(1.0 - slack / self.window, 0.0, 1.0)) if max(tc) else 1.0
+            self.inner.mh.g2_weight = self.w0 * factor
+            self.weights.append(self.inner.mh.g2_weight)
+            if factor > 1.0 and self.switched_at is None:
+                self.switched_at = self.t
+        elif any(o is not None for o in own) and self.switched_at is None:
+            self.switched_at = self.t
+        self.t += 1
+        if all(o is not None for o in own):
+            return own
+        acts = self.inner.plan(beliefs, poses, nbrs)
+        return [o if o is not None else x for o, x in zip(own, acts)]
+
+
 PLANNERS = ("ig", "igd", "random", "sweep", "decmcts", "mhmcts", "mhgreedy")
 
 
@@ -249,6 +385,13 @@ def make_planner(name: str, cfg: dict, sc, range_: int | None = None, base: str 
     if (k := int(cfg["greedy"].get("planner_seed", 0))) and name in ("ig", "igd", "mhgreedy"):
         plan_rngs = [np.random.default_rng([sc.run_seed, 5, k, i]) for i in range(n)]  # other tie-breaks
         order_rng = np.random.default_rng([sc.run_seed, 6, k])  # and IGd decision orders
+    guard = cfg["mcts"].get("guard")  # TEMPORARY (strip study): CoverageGuard around a tree planner
+    if guard is not None and name in ("decmcts", "mhmcts"):
+        inner = make_planner(name, {**cfg, "mcts": {**cfg["mcts"], "guard": None}}, sc, range_, base)
+        m = cfg["mcts"]
+        return CoverageGuard(inner, lat, int(cfg["run"]["steps"]), int(guard), int(m.get("guard_level", 3)),
+                             str(m.get("guard_mode", "hard")), int(m.get("guard_window", 30)),
+                             float(m.get("guard_boost", 4.0)))
     switch = cfg["mcts"].get("switch_cov")
     if switch is not None and name in ("decmcts", "mhmcts"):
         first = make_planner(name, {**cfg, "mcts": {**cfg["mcts"], "switch_cov": None}}, sc, range_, base)
