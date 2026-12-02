@@ -1,0 +1,124 @@
+swarm: 5 conditions x 20 runs x 100 steps on 12 processes
+[  1/100   1%  0m23s elapsed, ~3m00s left + untimed: decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5, decmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5, mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5, ... (4 in all)]  greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  1: avg MSE 0.0329, final 0.0000, stall   2        , 0.21 s/step
+[  2/100   2%  0m34s elapsed, ~3m45s left + untimed: decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5, decmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5, mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5, ... (4 in all)]  greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  0: avg MSE 0.0355, final 0.0000, stall   2        , 0.28 s/step
+[  3/100   3%  0m50s elapsed, ~4m40s left + untimed: decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5, decmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5, mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5, ... (4 in all)]  greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  2: avg MSE 0.0325, final 0.0000, stall   2        , 0.40 s/step
+[  4/100   4%  17m47s elapsed, ~53m19s left + untimed: decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5, mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5, mhmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5]  decmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  1: avg MSE 0.0353, final 0.0000, stall   3        , 9.84 s/step
+[  5/100   5%  18m30s elapsed, ~1h22m left + untimed: decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5, mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5]  mhmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  2: avg MSE 0.0332, final 0.0000, stall   2        , 9.94 s/step
+[  6/100   6%  18m42s elapsed, ~1h28m left + untimed: decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5, mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5]  decmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  2: avg MSE 0.0323, final 0.0000, stall   2        , 10.34 s/step
+[  7/100   7%  18m44s elapsed, ~1h31m left + untimed: decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5, mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5]  decmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  0: avg MSE 0.0322, final 0.0000, stall   2        , 10.16 s/step
+[  8/100   8%  18m47s elapsed, ~1h27m left + untimed: decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5, mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5]  greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  3: avg MSE 0.0344, final 0.0000, stall   2        , 0.52 s/step
+[  9/100   9%  18m51s elapsed, ~1h29m left + untimed: decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5, mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5]  mhmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  0: avg MSE 0.0318, final 0.0000, stall   2        , 10.23 s/step
+[ 10/100  10%  19m40s elapsed, ~1h26m left + untimed: decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5, mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5]  greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  4: avg MSE 0.0337, final 0.0000, stall   3        , 0.44 s/step
+[ 11/100  11%  21m16s elapsed, ~1h29m left + untimed: decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5, mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5]  mhmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  1: avg MSE 0.0335, final 0.0000, stall   2        , 11.69 s/step
+[ 12/100  12%  34m31s elapsed, ~1h28m left + untimed: decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5, mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5]  decmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  3: avg MSE 0.0328, final 0.0000, stall   3        , 8.59 s/step
+[ 13/100  13%  35m12s elapsed, ~1h28m left + untimed: decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5, mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5]  decmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  4: avg MSE 0.0346, final 0.0000, stall   3        , 8.35 s/step
+[ 14/100  14%  37m18s elapsed, ~2h11m left + untimed: decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5]  mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  1: avg MSE 0.0329, final 0.0000, stall   3        , 20.47 s/step
+[ 15/100  15%  38m27s elapsed, ~2h09m left + untimed: decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5]  greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  5: avg MSE 0.0316, final 0.0000, stall   2        , 0.65 s/step
+[ 16/100  16%  40m12s elapsed, ~2h09m left + untimed: decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5]  mhmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  3: avg MSE 0.0331, final 0.0000, stall   2        , 11.70 s/step
+[ 17/100  17%  42m03s elapsed, ~2h54m left]  decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  1: avg MSE 0.0324, final 0.0000, stall   2        , 23.43 s/step
+[ 18/100  18%  42m32s elapsed, ~2h51m left]  decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  2: avg MSE 0.0330, final 0.0000, stall   2        , 22.52 s/step
+[ 19/100  19%  43m06s elapsed, ~2h48m left]  decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  0: avg MSE 0.0322, final 0.0000, stall   3        , 23.51 s/step
+[ 20/100  20%  44m04s elapsed, ~2h48m left]  greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  6: avg MSE 0.0321, final 0.0000, stall   3        , 0.48 s/step
+[ 21/100  21%  44m54s elapsed, ~2h50m left]  mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  0: avg MSE 0.0329, final 0.0000, stall   3        , 24.64 s/step
+[ 22/100  22%  46m05s elapsed, ~2h50m left]  mhmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  4: avg MSE 0.0325, final 0.0000, stall   3        , 13.31 s/step
+[ 23/100  23%  48m13s elapsed, ~2h49m left]  mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  2: avg MSE 0.0330, final 0.0000, stall   2        , 26.05 s/step
+[ 24/100  24%  55m42s elapsed, ~2h48m left]  decmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  5: avg MSE 0.0326, final 0.0000, stall   2        , 9.37 s/step
+[ 25/100  25%  56m44s elapsed, ~2h48m left]  greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  7: avg MSE 0.0323, final 0.0000, stall   2        , 0.56 s/step
+[ 26/100  26%  57m50s elapsed, ~2h43m left]  decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  3: avg MSE 0.0329, final 0.0000, stall   2        , 21.13 s/step
+[ 27/100  27%  1h00m elapsed, ~2h41m left]  mhmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  5: avg MSE 0.0317, final 0.0000, stall   2        , 10.83 s/step
+[ 28/100  28%  1h00m elapsed, ~2h40m left]  decmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  6: avg MSE 0.0322, final 0.0000, stall   2        , 9.29 s/step
+[ 29/100  29%  1h04m elapsed, ~2h37m left]  mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  3: avg MSE 0.0316, final 0.0000, stall   2        , 25.02 s/step
+[ 30/100  30%  1h05m elapsed, ~2h37m left]  greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  8: avg MSE 0.0326, final 0.0000, stall   3        , 0.64 s/step
+[ 31/100  31%  1h06m elapsed, ~2h36m left]  mhmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  6: avg MSE 0.0318, final 0.0000, stall   3        , 12.14 s/step
+[ 32/100  32%  1h17m elapsed, ~2h34m left]  mhmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  7: avg MSE 0.0329, final 0.0000, stall   3        , 10.92 s/step
+[ 33/100  33%  1h18m elapsed, ~2h33m left]  decmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  7: avg MSE 0.0327, final 0.0000, stall   2        , 11.91 s/step
+[ 34/100  34%  1h18m elapsed, ~2h30m left]  decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  4: avg MSE 0.0323, final 0.0000, stall   3        , 24.22 s/step
+[ 35/100  35%  1h19m elapsed, ~2h30m left]  greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  9: avg MSE 0.0324, final 0.0000, stall   2        , 0.40 s/step
+[ 36/100  36%  1h20m elapsed, ~2h26m left]  mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  4: avg MSE 0.0323, final 0.0000, stall   3        , 24.64 s/step
+[ 37/100  37%  1h21m elapsed, ~2h25m left]  decmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  8: avg MSE 0.0329, final 0.0000, stall   3        , 8.48 s/step
+[ 38/100  38%  1h23m elapsed, ~2h21m left]  decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  5: avg MSE 0.0323, final 0.0000, stall   3        , 22.53 s/step
+[ 39/100  39%  1h28m elapsed, ~2h19m left]  mhmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  8: avg MSE 0.0328, final 0.0000, stall   3        , 11.75 s/step
+[ 40/100  40%  1h28m elapsed, ~2h16m left]  decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  6: avg MSE 0.0319, final 0.0000, stall   2        , 23.06 s/step
+[ 41/100  41%  1h28m elapsed, ~2h16m left]  greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 10: avg MSE 0.0319, final 0.0000, stall   2        , 0.43 s/step
+[ 42/100  42%  1h28m elapsed, ~2h12m left]  mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  5: avg MSE 0.0322, final 0.0000, stall   2        , 25.39 s/step
+[ 43/100  43%  1h35m elapsed, ~2h11m left]  decmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  9: avg MSE 0.0328, final 0.0000, stall   2        , 8.70 s/step
+[ 44/100  44%  1h36m elapsed, ~2h08m left]  mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  6: avg MSE 0.0317, final 0.0000, stall   2        , 26.42 s/step
+[ 45/100  45%  1h37m elapsed, ~2h08m left]  greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 11: avg MSE 0.0356, final 0.0000, stall   3        , 0.67 s/step
+[ 46/100  46%  1h37m elapsed, ~2h06m left]  mhmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  9: avg MSE 0.0335, final 0.0000, stall   2        , 9.61 s/step
+[ 47/100  47%  1h42m elapsed, ~2h02m left]  decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  7: avg MSE 0.0335, final 0.0000, stall   2        , 22.98 s/step
+[ 48/100  48%  1h43m elapsed, ~2h01m left]  decmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 10: avg MSE 0.0331, final 0.0000, stall   2        , 7.80 s/step
+[ 49/100  49%  1h46m elapsed, ~1h59m left]  mhmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 10: avg MSE 0.0318, final 0.0000, stall   2        , 9.13 s/step
+[ 50/100  50%  1h47m elapsed, ~1h59m left]  greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 12: avg MSE 0.0321, final 0.0000, stall   3        , 0.59 s/step
+[ 51/100  51%  1h49m elapsed, ~1h55m left]  mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  7: avg MSE 0.0336, final 0.0000, stall   2        , 26.17 s/step
+[ 52/100  52%  1h54m elapsed, ~1h54m left]  decmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 11: avg MSE 0.0325, final 0.0000, stall   3        , 9.17 s/step
+[ 53/100  53%  1h58m elapsed, ~1h50m left]  mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  8: avg MSE 0.0327, final 0.0000, stall   3        , 21.73 s/step
+[ 54/100  54%  1h59m elapsed, ~1h48m left]  mhmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 11: avg MSE 0.0329, final 0.0001, stall   3        , 11.47 s/step
+[ 55/100  55%  2h00m elapsed, ~1h48m left]  greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 13: avg MSE 0.0338, final 0.0001, stall   3        , 0.60 s/step
+[ 56/100  56%  2h00m elapsed, ~1h44m left]  decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  9: avg MSE 0.0335, final 0.0000, stall   2        , 21.53 s/step
+[ 57/100  57%  2h03m elapsed, ~1h40m left]  decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 10: avg MSE 0.0327, final 0.0000, stall   2        , 18.45 s/step
+[ 58/100  58%  2h04m elapsed, ~1h39m left]  decmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 12: avg MSE 0.0322, final 0.0000, stall   3        , 9.26 s/step
+[ 59/100  59%  2h10m elapsed, ~1h36m left]  decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  8: avg MSE 0.0321, final 0.0000, stall   3        , 28.57 s/step
+[ 60/100  60%  2h11m elapsed, ~1h36m left]  greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 14: avg MSE 0.0317, final 0.0000, stall   2        , 0.57 s/step
+[ 61/100  61%  2h13m elapsed, ~1h32m left]  decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 11: avg MSE 0.0328, final 0.0000, stall   3        , 16.58 s/step
+[ 62/100  62%  2h13m elapsed, ~1h30m left]  mhmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 12: avg MSE 0.0316, final 0.0000, stall   3        , 12.77 s/step
+[ 63/100  63%  2h13m elapsed, ~1h27m left]  mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  9: avg MSE 0.0325, final 0.0000, stall   2        , 27.35 s/step
+[ 64/100  64%  2h14m elapsed, ~1h26m left]  decmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 13: avg MSE 0.0322, final 0.0000, stall   3        , 7.89 s/step
+[ 65/100  65%  2h16m elapsed, ~1h25m left]  greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 15: avg MSE 0.0328, final 0.0000, stall   2        , 0.56 s/step
+[ 66/100  66%  2h17m elapsed, ~1h21m left]  mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 10: avg MSE 0.0324, final 0.0000, stall   2        , 22.30 s/step
+[ 67/100  67%  2h24m elapsed, ~1h18m left]  mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 11: avg MSE 0.0331, final 0.0000, stall   3        , 22.43 s/step
+[ 68/100  68%  2h24m elapsed, ~1h16m left]  mhmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 13: avg MSE 0.0320, final 0.0000, stall   3        , 12.50 s/step
+[ 69/100  69%  2h25m elapsed, ~1h14m left]  decmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 14: avg MSE 0.0321, final 0.0000, stall   2        , 7.43 s/step
+[ 70/100  70%  2h26m elapsed, ~1h14m left]  greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 16: avg MSE 0.0318, final 0.0000, stall   2        , 0.63 s/step
+[ 71/100  71%  2h33m elapsed, ~1h13m left]  mhmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 14: avg MSE 0.0327, final 0.0000, stall   2        , 10.68 s/step
+[ 72/100  72%  2h33m elapsed, ~1h11m left]  decmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 15: avg MSE 0.0324, final 0.0000, stall   2        , 9.40 s/step
+[ 73/100  73%  2h37m elapsed, ~1h08m left]  decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 12: avg MSE 0.0324, final 0.0000, stall   3        , 23.41 s/step
+[ 74/100  74%  2h40m elapsed, ~1h06m left]  mhmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 15: avg MSE 0.0324, final 0.0000, stall   2        , 12.72 s/step
+[ 75/100  75%  2h41m elapsed, ~1h06m left]  greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 17: avg MSE 0.0322, final 0.0000, stall   3        , 0.65 s/step
+[ 76/100  76%  2h43m elapsed, ~1h03m left]  decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 13: avg MSE 0.0329, final 0.0000, stall   2        , 21.94 s/step
+[ 77/100  77%  2h48m elapsed, ~1h01m left]  decmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 16: avg MSE 0.0339, final 0.0000, stall   2        , 12.30 s/step
+[ 78/100  78%  2h50m elapsed, ~58m16s left]  decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 14: avg MSE 0.0333, final 0.0000, stall   2        , 20.38 s/step
+[ 79/100  79%  2h51m elapsed, ~54m39s left]  mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 13: avg MSE 0.0318, final 0.0000, stall   3        , 25.89 s/step
+[ 80/100  80%  2h52m elapsed, ~54m34s left]  greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 18: avg MSE 0.0324, final 0.0000, stall   3        , 0.66 s/step
+[ 81/100  81%  2h56m elapsed, ~50m44s left]  mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 14: avg MSE 0.0321, final 0.0000, stall   2        , 23.30 s/step
+[ 82/100  82%  2h57m elapsed, ~49m03s left]  mhmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 16: avg MSE 0.0331, final 0.0000, stall   3        , 13.35 s/step
+[ 83/100  83%  2h58m elapsed, ~45m45s left]  mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 12: avg MSE 0.0327, final 0.0000, stall   3        , 32.90 s/step
+[ 84/100  84%  3h00m elapsed, ~44m20s left]  decmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 17: avg MSE 0.0324, final 0.0000, stall   3        , 10.03 s/step
+[ 85/100  85%  3h01m elapsed, ~44m16s left]  greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 19: avg MSE 0.0329, final 0.0000, stall   2        , 0.76 s/step
+[ 86/100  86%  3h02m elapsed, ~42m29s left]  mhmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 17: avg MSE 0.0328, final 0.0000, stall   3        , 10.72 s/step
+[ 87/100  87%  3h08m elapsed, ~41m03s left]  decmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 18: avg MSE 0.0319, final 0.0000, stall   3        , 8.94 s/step
+[ 88/100  88%  3h09m elapsed, ~37m44s left]  decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 15: avg MSE 0.0330, final 0.0000, stall   2        , 25.07 s/step
+[ 89/100  89%  3h15m elapsed, ~37m07s left]  mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 15: avg MSE 0.0334, final 0.0000, stall   2        , 27.78 s/step
+[ 90/100  90%  3h18m elapsed, ~36m07s left]  mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 16: avg MSE 0.0317, final 0.0000, stall   2        , 22.31 s/step
+[ 91/100  91%  3h19m elapsed, ~35m40s left]  decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 16: avg MSE 0.0332, final 0.0000, stall   3        , 25.85 s/step
+[ 92/100  92%  3h19m elapsed, ~37m31s left]  mhmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 18: avg MSE 0.0330, final 0.0000, stall   3        , 13.12 s/step
+[ 93/100  93%  3h20m elapsed, ~40m26s left]  decmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 19: avg MSE 0.0318, final 0.0000, stall   2        , 10.32 s/step
+[ 94/100  94%  3h20m elapsed, ~43m39s left]  mhmcts|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 19: avg MSE 0.0326, final 0.0000, stall   2        , 9.86 s/step
+[ 95/100  95%  3h35m elapsed, ~44m12s left]  decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 17: avg MSE 0.0321, final 0.0000, stall   3        , 26.40 s/step
+[ 96/100  96%  3h36m elapsed, ~43m48s left]  mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 17: avg MSE 0.0327, final 0.0000, stall   3        , 26.15 s/step
+[ 97/100  97%  3h37m elapsed, ~44m26s left]  decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 18: avg MSE 0.0322, final 0.0000, stall   2        , 22.72 s/step
+[ 98/100  98%  3h38m elapsed, ~43m35s left]  mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 18: avg MSE 0.0329, final 0.0000, stall   3        , 22.77 s/step
+[ 99/100  99%  3h48m elapsed, ~45m30s left]  decmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 19: avg MSE 0.0325, final 0.0000, stall   2        , 23.20 s/step
+[100/100 100%  3h49m elapsed, ~0m00s left]  mhmcts:horizon=4,rollout=greedy|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 19: avg MSE 0.0319, final 0.0000, stall   2        , 23.46 s/step
+swarm IGd_BM_R5, 4 UAVs: 20 runs x 100 steps (mean +- std over runs; vs the first planner: paired difference +- s.e.; nan = never reached)
+                             planner  steps to 80% cov   to 95%    backfill %   avg MSE         vs greedy (paired)  final MSE mean alt       stall  stalled incomplete      plan s/step
+                              greedy         9 +-   0     11     1.0 +- 1.3    0.0329 +0.0000 +- 0.0000 ( +0.0%)    0.00002    16.4m   2.4 +- 0.5     0/20       0/20    0.238 +- 0.068
+                             decmcts         9 +-   0     11     0.8 +- 0.9    0.0327 -0.0001 +- 0.0003 ( -0.4%)    0.00002    17.5m   2.5 +- 0.5     0/20       0/20    9.020 +- 1.186
+                              mhmcts         9 +-   0     12     1.2 +- 1.4    0.0326 -0.0003 +- 0.0003 ( -0.8%)    0.00001    18.1m   2.5 +- 0.5     0/20       0/20   11.054 +- 1.228
+    decmcts:horizon=4,rollout=greedy         9 +-   0     10     0.8 +- 1.1    0.0327 -0.0002 +- 0.0003 ( -0.6%)    0.00001    18.6m   2.4 +- 0.5     0/20       0/20   22.502 +- 2.545
+     mhmcts:horizon=4,rollout=greedy         9 +-   0     11     2.1 +- 1.7    0.0325 -0.0004 +- 0.0003 ( -1.1%)    0.00001    18.8m   2.5 +- 0.5     0/20       0/20   24.481 +- 2.663
+
+                     avg MSE per run   median      std  90th pct    worst  stall >= trap  avg MSE of stalled runs
+                              greedy   0.0324   0.0011    0.0345   0.0356          0/20                      nan
+                             decmcts   0.0324   0.0009    0.0339   0.0353          0/20                      nan
+                              mhmcts   0.0328   0.0006    0.0332   0.0335          0/20                      nan
+    decmcts:horizon=4,rollout=greedy   0.0326   0.0005    0.0333   0.0335          0/20                      nan
+     mhmcts:horizon=4,rollout=greedy   0.0326   0.0006    0.0331   0.0336          0/20                      nan
+
+                                team        overlap   connectivity   misalignment      balance
+                              greedy   0.143 +-0.034   0.562 +-0.097   0.004 +-0.001  0.09 +-0.07
+                             decmcts   0.228 +-0.070   0.600 +-0.081   0.003 +-0.001  0.06 +-0.05
+                              mhmcts   0.271 +-0.065   0.642 +-0.103   0.003 +-0.000  0.11 +-0.05
+    decmcts:horizon=4,rollout=greedy   0.269 +-0.081   0.605 +-0.093   0.003 +-0.000  0.03 +-0.05
+     mhmcts:horizon=4,rollout=greedy   0.282 +-0.070   0.631 +-0.062   0.003 +-0.000  0.11 +-0.04
+
+-> results/compare/sq_n4_R5_seed42
