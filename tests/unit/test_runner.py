@@ -70,7 +70,7 @@ def test_mh_keys_go_to_mh_the_rest_to_mcts(monkeypatch):
     class Stop(Exception):
         pass
 
-    def fake_make_planner(name, cfg, sc, range_):
+    def fake_make_planner(name, cfg, sc, range_, base=None):
         seen.update(name=name, mcts=cfg["mcts"], mh=cfg["mh"])
         raise Stop
 
@@ -119,3 +119,50 @@ def test_run_py_smoke(tmp_path):
     with np.load(tmp_path / "t/results.npz") as z:  # always saved: everything the figures need
         assert {"c0_r0_poses", "c0_r0_first", "c0_r0_uav_mse", "c0_r0_uav_alt", "truth_r0"} <= set(z.files)
         assert z["c0_r0_uav_mse"].shape == (3, 1) and "c0_r0_beliefs" not in z.files  # beliefs: --save-beliefs
+
+
+def test_interrupted_run_resumes_from_saved_runs(tmp_path, monkeypatch):
+    """Runs are saved as they finish; after a crash the same command recomputes none of them and
+    writes the same results, then removes the saved runs."""
+    argv = [SWARM, "--setting", "IGd_BM_R5", "--n", "1", "--planners", "greedy", "--runs", "2", "--steps", "3",
+            "--jobs", "1", "--out", str(tmp_path), "--tag", "t"]
+
+    def crash(*a, **k):
+        raise RuntimeError("crash before the results are written")
+
+    monkeypatch.setattr(run, "save_results", crash)
+    with pytest.raises(RuntimeError):
+        run.main(argv)
+    assert len(list((tmp_path / "t/_partial").glob("*.pkl.gz"))) == 2
+    monkeypatch.undo()
+
+    def no_rerun(*a, **k):
+        raise AssertionError("a saved run was computed again")
+
+    monkeypatch.setattr(run, "job_run", no_rerun)
+    run.main(argv)
+    d = json.loads((tmp_path / "t/results.json").read_text())
+    assert [r["run"] for r in d["conditions"][0]["runs"]] == [0, 1]
+    assert not (tmp_path / "t/_partial").exists()
+
+
+def test_combine_joins_consecutive_seed_blocks_as_one_longer_result(tmp_path):
+    import combine
+
+    base = [SWARM, "--setting", "IGd_BM_R5", "--n", "1", "--planners", "greedy", "decmcts:horizon=1,stride=8",
+            "--steps", "3", "--jobs", "1", "--out", str(tmp_path)]
+    run.main([*base, "--runs", "2", "--tag", "both"])
+    run.main([*base, "--runs", "1", "--tag", "a"])
+    run.main([*base, "--runs", "1", "--seed", "43", "--tag", "b"])
+    combine.main([str(tmp_path / "a"), str(tmp_path / "b"), "--out", str(tmp_path / "ab")])
+    both, ab = (experiment.load_results(tmp_path / t) for t in ("both", "ab"))
+    for c1, c2 in zip(both["conditions"], ab["conditions"]):
+        for r1, r2 in zip(c1["runs"], c2["runs"]):
+            timing = {"plan"}  # CPU seconds: differ between any two runs
+            assert r1["run"] == r2["run"] and r1["run_seed"] == r2["run_seed"]
+            assert {k: v for k, v in r1["curves"].items() if k not in timing} == \
+                {k: v for k, v in r2["curves"].items() if k not in timing}
+    a1, a2 = experiment.load_arrays(tmp_path / "both"), experiment.load_arrays(tmp_path / "ab")
+    assert set(a1) == set(a2) and all(np.array_equal(a1[k], a2[k]) for k in a1)
+    with pytest.raises(SystemExit):  # not consecutive
+        combine.combine([tmp_path / "b", tmp_path / "a"])

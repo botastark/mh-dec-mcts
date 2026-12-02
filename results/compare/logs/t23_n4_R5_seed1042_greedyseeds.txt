@@ -1,0 +1,55 @@
+swarm_rect: 2 conditions x 20 runs x 100 steps on 11 processes
+[  1/40   2%  1m03s elapsed, ~3m27s left + untimed: greedy:planner_seed=1|n=4|sharing=BM|range=5|setting=IGd_BM_R5]  greedy:planner_seed=2|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  2: avg MSE 0.0539, final 0.0010, stall   7        , 0.54 s/step
+[  2/40   5%  1m03s elapsed, ~3m24s left]  greedy:planner_seed=1|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  5: avg MSE 0.0707, final 0.0003, stall   7        , 0.55 s/step
+[  3/40   8%  1m05s elapsed, ~3m19s left]  greedy:planner_seed=1|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  4: avg MSE 0.0526, final 0.0005, stall   7        , 0.56 s/step
+[  4/40  10%  1m05s elapsed, ~3m15s left]  greedy:planner_seed=2|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  3: avg MSE 0.0522, final 0.0003, stall   6        , 0.56 s/step
+[  5/40  12%  1m06s elapsed, ~3m11s left]  greedy:planner_seed=2|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  0: avg MSE 0.0628, final 0.0001, stall   7        , 0.58 s/step
+[  6/40  15%  1m08s elapsed, ~3m07s left]  greedy:planner_seed=1|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  2: avg MSE 0.0595, final 0.0004, stall   7        , 0.59 s/step
+[  7/40  18%  1m08s elapsed, ~3m03s left]  greedy:planner_seed=2|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  1: avg MSE 0.0652, final 0.0153, stall   7        , 0.59 s/step
+[  8/40  20%  1m08s elapsed, ~2m58s left]  greedy:planner_seed=2|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  4: avg MSE 0.0583, final 0.0001, stall   7        , 0.60 s/step
+[  9/40  22%  1m08s elapsed, ~2m54s left]  greedy:planner_seed=1|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  0: avg MSE 0.0683, final 0.0016, stall   7        , 0.61 s/step
+[ 10/40  25%  1m10s elapsed, ~2m49s left]  greedy:planner_seed=1|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  3: avg MSE 0.0544, final 0.0007, stall   6        , 0.60 s/step
+[ 11/40  28%  1m14s elapsed, ~2m45s left]  greedy:planner_seed=1|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  1: avg MSE 0.0555, final 0.0001, stall   7        , 0.65 s/step
+[ 12/40  30%  1m47s elapsed, ~2m35s left]  greedy:planner_seed=1|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  8: avg MSE 0.0831, final 0.0002, stall   9        , 0.36 s/step
+[ 13/40  32%  1m53s elapsed, ~2m26s left]  greedy:planner_seed=2|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  8: avg MSE 0.0730, final 0.0001, stall   9        , 0.40 s/step
+[ 14/40  35%  1m57s elapsed, ~2m19s left]  greedy:planner_seed=2|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  5: avg MSE 0.0601, final 0.0025, stall   7        , 0.47 s/step
+[ 15/40  38%  2m03s elapsed, ~2m13s left]  greedy:planner_seed=1|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  9: avg MSE 0.0543, final 0.0009, stall   7        , 0.49 s/step
+[ 16/40  40%  2m03s elapsed, ~2m08s left]  greedy:planner_seed=2|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  6: avg MSE 0.0567, final 0.0001, stall   7        , 0.53 s/step
+[ 17/40  42%  2m06s elapsed, ~2m02s left]  greedy:planner_seed=1|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  6: avg MSE 0.0708, final 0.0001, stall   7        , 0.54 s/step
+[ 18/40  45%  2m07s elapsed, ~1m57s left]  greedy:planner_seed=2|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  7: avg MSE 0.0624, final 0.0002, stall   9        , 0.52 s/step
+[ 19/40  48%  2m07s elapsed, ~1m51s left]  greedy:planner_seed=2|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 10: avg MSE 0.0614, final 0.0001, stall   7        , 0.47 s/step
+[ 20/40  50%  2m20s elapsed, ~1m47s left]  greedy:planner_seed=1|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  7: avg MSE 0.0660, final 0.0003, stall   9        , 0.66 s/step
+[ 21/40  52%  2m20s elapsed, ~1m43s left]  greedy:planner_seed=2|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run  9: avg MSE 0.0535, final 0.0002, stall   7        , 0.64 s/step
+[ 22/40  55%  2m21s elapsed, ~1m38s left]  greedy:planner_seed=1|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 10: avg MSE 0.0644, final 0.0001, stall   7        , 0.60 s/step
+[ 23/40  58%  2m46s elapsed, ~1m32s left]  greedy:planner_seed=1|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 11: avg MSE 0.0548, final 0.0001, stall   7        , 0.52 s/step
+[ 24/40  60%  2m49s elapsed, ~1m27s left]  greedy:planner_seed=2|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 11: avg MSE 0.0623, final 0.0001, stall   7        , 0.50 s/step
+[ 25/40  62%  2m55s elapsed, ~1m21s left]  greedy:planner_seed=2|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 14: avg MSE 0.0562, final 0.0001, stall   8        , 0.43 s/step
+[ 26/40  65%  2m55s elapsed, ~1m15s left]  greedy:planner_seed=1|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 13: avg MSE 0.0577, final 0.0001, stall   7        , 0.47 s/step
+[ 27/40  68%  2m58s elapsed, ~1m09s left]  greedy:planner_seed=1|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 12: avg MSE 0.0647, final 0.0001, stall   8        , 0.53 s/step
+[ 28/40  70%  2m59s elapsed, ~1m03s left]  greedy:planner_seed=1|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 14: avg MSE 0.0672, final 0.0039, stall   8        , 0.44 s/step
+[ 29/40  72%  3m02s elapsed, ~0m58s left]  greedy:planner_seed=2|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 12: avg MSE 0.0636, final 0.0002, stall   9        , 0.52 s/step
+[ 30/40  75%  3m14s elapsed, ~0m59s left]  greedy:planner_seed=2|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 13: avg MSE 0.0638, final 0.0001, stall   7        , 0.57 s/step
+[ 31/40  78%  3m19s elapsed, ~0m59s left]  greedy:planner_seed=1|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 15: avg MSE 0.0602, final 0.0003, stall   9        , 0.51 s/step
+[ 32/40  80%  3m19s elapsed, ~0m59s left]  greedy:planner_seed=2|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 15: avg MSE 0.0601, final 0.0020, stall   8        , 0.51 s/step
+[ 33/40  82%  3m23s elapsed, ~0m58s left]  greedy:planner_seed=1|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 16: avg MSE 0.0546, final 0.0001, stall   7        , 0.53 s/step
+[ 34/40  85%  3m31s elapsed, ~0m58s left]  greedy:planner_seed=2|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 16: avg MSE 0.0583, final 0.0001, stall   7        , 0.41 s/step
+[ 35/40  88%  3m37s elapsed, ~0m58s left]  greedy:planner_seed=1|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 17: avg MSE 0.0899, final 0.0007, stall  10        , 0.43 s/step
+[ 36/40  90%  3m38s elapsed, ~0m57s left]  greedy:planner_seed=1|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 19: avg MSE 0.0599, final 0.0006, stall   8        , 0.37 s/step
+[ 37/40  92%  3m39s elapsed, ~0m57s left]  greedy:planner_seed=1|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 18: avg MSE 0.0566, final 0.0001, stall   7        , 0.41 s/step
+[ 38/40  95%  3m40s elapsed, ~0m56s left]  greedy:planner_seed=2|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 18: avg MSE 0.0558, final 0.0006, stall   7        , 0.38 s/step
+[ 39/40  98%  3m41s elapsed, ~0m55s left]  greedy:planner_seed=2|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 17: avg MSE 0.0560, final 0.0004, stall   8        , 0.42 s/step
+[ 40/40 100%  3m42s elapsed, ~0m00s left]  greedy:planner_seed=2|n=4|sharing=BM|range=5|setting=IGd_BM_R5 run 19: avg MSE 0.0674, final 0.0007, stall   9        , 0.36 s/step
+swarm_rect IGd_BM_R5, 4 UAVs: 20 runs x 100 steps (mean +- std over runs; vs the first planner: paired difference +- s.e.; nan = never reached)
+                             planner  steps to 80% cov   to 95%    backfill %   avg MSE vs greedy:planner_seed=1 (paired)  final MSE mean alt       stall  stalled incomplete      plan s/step
+               greedy:planner_seed=1        18 +-   2     23     4.9 +- 4.7    0.0633 +0.0000 +- 0.0000 ( +0.0%)    0.00055    19.7m   7.5 +- 1.0     0/20       0/20    0.194 +- 0.038
+               greedy:planner_seed=2        18 +-   1     22     3.8 +- 2.6    0.0602 -0.0031 +- 0.0022 ( -4.9%)    0.00121    19.5m   7.5 +- 0.9     0/20       0/20    0.181 +- 0.035
+
+                     avg MSE per run   median      std  90th pct    worst  stall >= trap  avg MSE of stalled runs
+               greedy:planner_seed=1   0.0601   0.0096    0.0720   0.0899          0/20                      nan
+               greedy:planner_seed=2   0.0601   0.0050    0.0654   0.0730          0/20                      nan
+
+                                team        overlap   connectivity   misalignment      balance
+               greedy:planner_seed=1   0.147 +-0.058   0.458 +-0.123   0.012 +-0.004  0.14 +-0.06
+               greedy:planner_seed=2   0.154 +-0.042   0.486 +-0.077   0.011 +-0.003  0.14 +-0.05
+
+-> results/compare/t23_n4_R5_seed1042_greedyseeds

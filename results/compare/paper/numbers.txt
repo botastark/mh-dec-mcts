@@ -1,0 +1,186 @@
+== Headline: avg MSE vs greedy per field and team, Dec-MCTS and MH-MCTS.
+50 x 50 m    4 UAVs, range 5    Dec-MCTS  cov 100.0 % avg MSE   -0.6 +-  1.7 %  p=0.812  better in 11/20
+50 x 50 m    4 UAVs, range 5    MH-MCTS   cov 100.0 % avg MSE   -1.1 +-  1.7 %  p=0.784  better in 8/20
+50 x 50 m    4 UAVs, unlimited  Dec-MCTS  cov 100.0 % avg MSE   -0.4 +-  0.5 %  p=0.349  better in 11/20
+50 x 50 m    4 UAVs, unlimited  MH-MCTS   cov 100.0 % avg MSE   -0.4 +-  0.6 %  p=0.133  better in 15/20
+50 x 50 m    1 UAV              Dec-MCTS  cov 100.0 % avg MSE   +4.0 +-  2.9 %  p=0.014  better in 10/40
+50 x 50 m    1 UAV              MH-MCTS   cov 100.0 % avg MSE   +5.3 +-  3.1 %  p=0.003  better in 10/40
+100 x 50 m   4 UAVs, range 5    Dec-MCTS  cov 100.0 % avg MSE   -0.9 +-  3.3 %  p=0.590  better in 22/40
+100 x 50 m   4 UAVs, range 5    MH-MCTS   cov 100.0 % avg MSE   -6.1 +-  2.9 %  p=0.001  better in 27/40
+100 x 50 m   4 UAVs, unlimited  Dec-MCTS  cov 100.0 % avg MSE   -0.5 +-  1.0 %  p=0.501  better in 22/40
+100 x 50 m   4 UAVs, unlimited  MH-MCTS   cov 100.0 % avg MSE   +4.3 +-  1.3 %  p=0.000  better in 3/40
+100 x 50 m   1 UAV              Dec-MCTS  cov  96.2 % avg MSE   -3.4 +-  5.0 %  p=0.984  better in 14/40
+100 x 50 m   1 UAV              MH-MCTS   cov  96.7 % avg MSE   +2.4 +-  4.7 %  p=0.112  better in 12/40
+400 x 160 m  4 UAVs, range 5    Dec-MCTS  cov  40.0 % avg MSE   -0.3 +-  0.5 %  p=0.375  better in 7/10  partial
+400 x 160 m  4 UAVs, range 5    MH-MCTS   cov  45.4 % avg MSE   +0.1 +-  0.7 %  p=0.812  better in 2/5  partial
+== MSE and coverage per step, 4 UAVs range 5, the three fields.
+== Tuning on the square: avg MSE vs greedy, and CPU per step, per candidate.
+tune Greedy                                           cpu   0.57 s/step  avg MSE  +0.0 +-  0.0 %  p=1.00
+tune Dec-MCTS  H2, greedy rollouts                    cpu   6.62 s/step  avg MSE  -0.7 +-  2.0 %  p=0.92
+tune Dec-MCTS  H4, greedy rollouts                    cpu  23.03 s/step  avg MSE  +0.7 +-  2.3 %  p=0.49
+tune Dec-MCTS  H4, random rollouts                    cpu  12.97 s/step  avg MSE  -0.7 +-  2.5 %  p=0.85
+tune Dec-MCTS  H4, greedy rollouts, stride 2          cpu   4.62 s/step  avg MSE  -0.2 +-  2.4 %  p=0.62
+tune Dec-MCTS  H4, greedy rollouts, stride 4          cpu   1.88 s/step  avg MSE  -0.4 +-  2.2 %  p=0.38
+tune MH-MCTS  H4, greedy rollouts                     cpu  25.66 s/step  avg MSE  +0.1 +-  2.8 %  p=0.38
+tune MH-MCTS  H4, greedy rollouts, no HLP             cpu  25.23 s/step  avg MSE  +0.2 +-  2.0 %  p=0.28
+tune MH-MCTS  H4, greedy rollouts, weight 0.5         cpu  24.98 s/step  avg MSE  -0.1 +-  2.7 %  p=0.77
+tune MH-MCTS  H4, greedy rollouts, stride 2           cpu   5.71 s/step  avg MSE  -0.2 +-  2.2 %  p=0.92
+== Stride: avg MSE, final MSE and CPU, 100 x 50 m, 4 UAVs, range 5, seeds 42 (20 runs).
+stride 1 Greedy    avg MSE vs greedy s1  +0.0 +-  0.0 %  final MSE   4.3e-4  cpu  0.58 s/step  (20 runs)
+stride 2 Greedy    avg MSE vs greedy s1  +2.9 +-  3.8 %  final MSE   3.2e-4  cpu  0.55 s/step  (20 runs)
+stride 4 Greedy    avg MSE vs greedy s1  +3.0 +-  4.8 %  final MSE  14.1e-4  cpu  0.51 s/step  (20 runs)
+stride 8 Greedy    avg MSE vs greedy s1  +5.9 +-  4.8 %  final MSE  13.2e-4  cpu  0.36 s/step  (20 runs)
+stride 1 Dec-MCTS  avg MSE vs greedy s1  +2.2 +-  4.7 %  final MSE   3.3e-4  cpu 13.50 s/step  (20 runs)
+stride 2 Dec-MCTS  avg MSE vs greedy s1  +1.1 +-  4.2 %  final MSE   3.0e-4  cpu  3.42 s/step  (20 runs)
+stride 4 Dec-MCTS  avg MSE vs greedy s1  +4.2 +-  4.4 %  final MSE  10.9e-4  cpu  1.36 s/step  (20 runs)
+stride 8 Dec-MCTS  avg MSE vs greedy s1  +1.1 +-  5.0 %  final MSE  12.0e-4  cpu  0.97 s/step  (20 runs)
+stride 1 MH-MCTS   avg MSE vs greedy s1  -4.6 +-  3.9 %  final MSE   1.7e-4  cpu 17.12 s/step  (20 runs)
+stride 2 MH-MCTS   avg MSE vs greedy s1  -2.8 +-  3.1 %  final MSE   4.4e-4  cpu  4.16 s/step  (20 runs)
+stride 4 MH-MCTS   avg MSE vs greedy s1  -1.7 +-  3.7 %  final MSE   5.0e-4  cpu  1.68 s/step  (20 runs)
+stride 8 MH-MCTS   avg MSE vs greedy s1  -3.0 +-  3.3 %  final MSE  11.3e-4  cpu  1.09 s/step  (20 runs)
+== First-seen maps and paths: same run for every planner, one row per field.
+map 50 x 50 m    run seed 44  Greedy    late fill   0.0 %  mean first sight   6.2 steps  avg MSE 0.0325
+map 50 x 50 m    run seed 44  Dec-MCTS  late fill   1.2 %  mean first sight   6.2 steps  avg MSE 0.0330
+map 50 x 50 m    run seed 44  MH-MCTS   late fill   1.6 %  mean first sight   6.2 steps  avg MSE 0.0330
+map 100 x 50 m   run seed 51  Greedy    late fill   2.3 %  mean first sight  11.8 steps  avg MSE 0.0554
+map 100 x 50 m   run seed 51  Dec-MCTS  late fill   1.4 %  mean first sight  11.0 steps  avg MSE 0.0540
+map 100 x 50 m   run seed 51  MH-MCTS   late fill   3.5 %  mean first sight  12.4 steps  avg MSE 0.0570
+map 400 x 160 m  run seed 42  Greedy    late fill  17.9 %  mean first sight  79.1 steps  avg MSE 0.2367
+map 400 x 160 m  run seed 42  Dec-MCTS  late fill  19.0 %  mean first sight  79.0 steps  avg MSE 0.2341
+map 400 x 160 m  run seed 42  MH-MCTS   late fill  15.4 %  mean first sight  76.0 steps  avg MSE 0.2370
+== Ground left behind and filled in later, per step, 4 UAVs range 5, all runs.
+50 x 50 m    Greedy    left behind  1.00 %  (20 runs)
+50 x 50 m    Dec-MCTS  left behind  0.76 %  vs greedy -0.23 +- 0.81  p=0.550  (20 runs)
+50 x 50 m    MH-MCTS   left behind  2.07 %  vs greedy +1.07 +- 1.07  p=0.092  (20 runs)
+100 x 50 m   Greedy    left behind  3.46 %  (40 runs)
+100 x 50 m   Dec-MCTS  left behind  2.12 %  vs greedy -1.33 +- 0.82  p=0.007  (40 runs)
+100 x 50 m   MH-MCTS   left behind  3.83 %  vs greedy +0.38 +- 0.95  p=0.282  (40 runs)
+400 x 160 m  Greedy    left behind 18.46 %  (10 runs)
+400 x 160 m  Dec-MCTS  left behind 15.35 %  vs greedy -3.11 +- 2.33  p=0.037  (10 runs)  partial
+400 x 160 m  MH-MCTS   left behind 17.25 %  vs greedy -0.97 +- 2.66  p=0.625  (5 runs)  partial
+== First-seen maps and path, 1 UAV: same run for every planner, one row per field.
+map 50 x 50 m    run seed 46  Greedy    late fill  30.9 %  mean first sight  18.4 steps  avg MSE 0.0569
+map 50 x 50 m    run seed 46  Dec-MCTS  late fill  29.7 %  mean first sight  19.5 steps  avg MSE 0.0611
+map 50 x 50 m    run seed 46  MH-MCTS   late fill  33.6 %  mean first sight  20.1 steps  avg MSE 0.0625
+map 100 x 50 m   run seed 42  Greedy    late fill  34.6 %  mean first sight  34.4 steps  avg MSE 0.0996
+map 100 x 50 m   run seed 42  Dec-MCTS  late fill  32.0 %  mean first sight  36.4 steps  avg MSE 0.1041
+map 100 x 50 m   run seed 42  MH-MCTS   late fill  23.0 %  mean first sight  36.3 steps  avg MSE 0.1059
+== Selected runs where greedy fails and both tree planners do better: maps, MSE and coverage per step.
+case 100 x 50 m 1 UAV            seed 57 Greedy    coverage  67.6 %  left behind  13.5 %  avg MSE 0.1566  final MSE 0.08870
+case 100 x 50 m 1 UAV            seed 57 Dec-MCTS  coverage  96.9 %  left behind  38.9 %  avg MSE 0.1007  final MSE 0.01264
+case 100 x 50 m 1 UAV            seed 57 MH-MCTS   coverage 100.0 %  left behind  14.6 %  avg MSE 0.1082  final MSE 0.01283
+case 100 x 50 m 4 UAVs, range 5  seed 56 Greedy    coverage 100.0 %  left behind   8.4 %  avg MSE 0.0675  final MSE 0.00058
+case 100 x 50 m 4 UAVs, range 5  seed 56 Dec-MCTS  coverage 100.0 %  left behind   2.0 %  avg MSE 0.0535  final MSE 0.00007
+case 100 x 50 m 4 UAVs, range 5  seed 56 MH-MCTS   coverage 100.0 %  left behind   2.5 %  avg MSE 0.0543  final MSE 0.00006
+== Comms range and scenario changes, 100 x 50 m, 4 UAVs, trees at stride 2: avg MSE vs greedy.
+scenario Comms range 2 (10 runs)                  Dec-MCTS                             avg MSE   +2.3 +-  9.2 %  p=0.846  better in 5/10
+scenario Comms range 2 (10 runs)                  MH-MCTS                              avg MSE  -14.8 +- 12.3 %  p=0.064  better in 8/10
+scenario Comms range 5 (20 runs)                  Dec-MCTS                             avg MSE   +1.1 +-  4.2 %  p=0.622  better in 9/20
+scenario Comms range 5 (20 runs)                  MH-MCTS                              avg MSE   -2.8 +-  3.1 %  p=0.165  better in 11/20
+scenario Unlimited comms (20 runs)                Dec-MCTS                             avg MSE   -0.7 +-  1.5 %  p=0.522  better in 10/20
+scenario Unlimited comms (20 runs)                MH-MCTS                              avg MSE   +5.8 +-  2.2 %  p=0.000  better in 4/20
+scenario Range 5, all start at one corner (10 runs) Dec-MCTS                             avg MSE   -4.6 +-  1.2 %  p=0.002  better in 10/10
+scenario Range 5, all start at one corner (10 runs) MH-MCTS                              avg MSE   +3.8 +-  4.3 %  p=0.084  better in 2/10
+scenario Range 5, field correlation r = 3 (10 runs) Dec-MCTS                             avg MSE   +3.6 +- 11.3 %  p=0.232  better in 3/10
+scenario Range 5, field correlation r = 8 (10 runs) Dec-MCTS                             avg MSE   +2.4 +-  6.7 %  p=0.625  better in 4/10
+== Planning horizon: avg MSE, MSE at step 25 and CPU, 100 x 50 m, 4 UAVs, range 5, seeds 42.
+horizon H1  avg MSE vs greedy  -0.3 +-  4.5 %  MSE at step 25  +10.2 +- 22.9 %  cpu   4.1 s/step  (20 runs)
+horizon H2  avg MSE vs greedy  +9.6 +-  5.8 %  MSE at step 25  +28.5 +- 26.4 %  cpu   6.0 s/step  (20 runs)
+horizon H4  avg MSE vs greedy  +2.2 +-  4.7 %  MSE at step 25  -30.1 +- 16.3 %  cpu  13.5 s/step  (20 runs)
+horizon H8  avg MSE vs greedy  -3.1 +-  3.5 %  MSE at step 25  -34.2 +- 19.4 %  cpu  30.8 s/step  (20 runs)
+horizon H16 avg MSE vs greedy  -4.6 +-  4.6 %  MSE at step 25  -47.1 +- 30.3 %  cpu  60.0 s/step  (10 runs)
+== Cheaper low level: MH regions + greedy moves vs MH-MCTS, avg MSE vs greedy and CPU.
+cheap 4 UAVs, range 2 (10 runs)                MH-MCTS                              avg MSE  -14.8 +- 12.3 %  p=0.064  better in 8/10
+cheap 4 UAVs, range 2 (10 runs)                MH regions + greedy low level        avg MSE   -4.0 +-  9.3 %  p=0.432  better in 7/10
+cheap 4 UAVs, range 5                          MH-MCTS                              avg MSE   -2.8 +-  3.1 %  p=0.165  better in 11/20
+cheap 4 UAVs, range 5                          MH regions + greedy low level        avg MSE   -4.5 +-  3.9 %  p=0.015  better in 15/20
+cheap 4 UAVs, range 5                          same, nearest region first (no HLP)  avg MSE   -4.0 +-  2.9 %  p=0.017  better in 15/20
+cheap 4 UAVs, unlimited                        MH-MCTS                              avg MSE   +5.8 +-  2.2 %  p=0.000  better in 4/20
+cheap 4 UAVs, unlimited                        MH regions + greedy low level        avg MSE  +16.0 +-  2.1 %  p=0.000  better in 0/20
+cheap 4 UAVs, unlimited                        same, nearest region first (no HLP)  avg MSE   +0.3 +-  1.7 %  p=0.898  better in 10/20
+cheap 4 UAVs, range 5, all start at one corner (10 runs) MH-MCTS                              avg MSE   +3.8 +-  4.3 %  p=0.084  better in 2/10
+cheap 4 UAVs, range 5, all start at one corner (10 runs) MH regions + greedy low level        avg MSE  +21.9 +-  2.6 %  p=0.002  better in 0/10
+cheap 1 UAV                                    MH-MCTS                              avg MSE   +2.4 +-  7.2 %  p=0.133  better in 6/20
+cheap 1 UAV                                    MH regions + greedy low level        avg MSE   +6.0 +-  6.5 %  p=0.053  better in 4/20
+cheap 1 UAV                                    same, nearest region first (no HLP)  avg MSE   -3.6 +-  5.6 %  p=0.658  better in 6/20
+cheap 4 UAVs, range 2 (10 runs)                MH-MCTS                              cpu  2.20 s/step
+cheap 4 UAVs, range 2 (10 runs)                MH regions + greedy low level        cpu  0.36 s/step
+cheap 4 UAVs, range 5                          MH-MCTS                              cpu  4.16 s/step
+cheap 4 UAVs, range 5                          MH regions + greedy low level        cpu  0.90 s/step
+cheap 4 UAVs, range 5                          same, nearest region first (no HLP)  cpu  0.89 s/step
+cheap 4 UAVs, unlimited                        MH-MCTS                              cpu  4.39 s/step
+cheap 4 UAVs, unlimited                        MH regions + greedy low level        cpu  0.91 s/step
+cheap 4 UAVs, unlimited                        same, nearest region first (no HLP)  cpu  0.86 s/step
+cheap 4 UAVs, range 5, all start at one corner (10 runs) MH-MCTS                              cpu  3.17 s/step
+cheap 4 UAVs, range 5, all start at one corner (10 runs) MH regions + greedy low level        cpu  0.47 s/step
+cheap 1 UAV                                    MH-MCTS                              cpu  0.73 s/step
+cheap 1 UAV                                    MH regions + greedy low level        cpu  0.13 s/step
+cheap 1 UAV                                    same, nearest region first (no HLP)  cpu  0.12 s/step
+== MH-MCTS regions on each field (current defaults: 25 m tiles), over run 0's true field.
+regions 50 x 50 m    tile 25 m -> 2 x 2 = 4 regions, lattice 17 x 17
+regions 100 x 50 m   tile 25 m -> 4 x 2 = 8 regions, lattice 33 x 17
+regions 400 x 160 m  tile 25 m -> 16 x 7 = 112 regions, lattice 129 x 52
+== Tile size: MH-MCTS avg MSE vs greedy and CPU, 100 x 50 m, stride 2, 10 runs per condition.
+tiles 1 UAV              tile  6.25 m  MH-MCTS avg MSE vs greedy   +7.7 +- 11.5 %  p=0.131  better in 2/10  cpu  3.16 s/step
+tiles 1 UAV              tile  12.5 m  MH-MCTS avg MSE vs greedy   +6.1 +-  9.8 %  p=0.193  better in 3/10  cpu  3.00 s/step
+tiles 1 UAV              tile    25 m  MH-MCTS avg MSE vs greedy   +3.2 +- 11.2 %  p=0.160  better in 3/10  cpu  0.91 s/step
+tiles 1 UAV              Dec-MCTS (no regions) avg MSE vs greedy   -3.7 +-  9.3 %  p=0.922  (10 runs)
+tiles 4 UAVs, range 5    tile  6.25 m  MH-MCTS avg MSE vs greedy   +3.9 +-  3.8 %  p=0.084  better in 3/10  cpu 11.42 s/step
+tiles 4 UAVs, range 5    tile  12.5 m  MH-MCTS avg MSE vs greedy   -2.3 +-  5.1 %  p=0.492  better in 7/10  cpu  8.11 s/step
+tiles 4 UAVs, range 5    tile    25 m  MH-MCTS avg MSE vs greedy   -2.7 +-  4.1 %  p=0.322  better in 6/10  cpu  4.93 s/step
+tiles 4 UAVs, range 5    Dec-MCTS (no regions) avg MSE vs greedy   -4.2 +-  4.8 %  p=0.131  (10 runs)
+tiles 4 UAVs, unlimited  tile  6.25 m  MH-MCTS avg MSE vs greedy  +26.6 +-  6.8 %  p=0.002  better in 0/10  cpu 11.61 s/step
+tiles 4 UAVs, unlimited  tile  12.5 m  MH-MCTS avg MSE vs greedy  +16.0 +-  4.7 %  p=0.002  better in 0/10  cpu  9.02 s/step
+tiles 4 UAVs, unlimited  tile    25 m  MH-MCTS avg MSE vs greedy   +6.4 +-  3.2 %  p=0.010  better in 2/10  cpu  4.95 s/step
+tiles 4 UAVs, unlimited  Dec-MCTS (no regions) avg MSE vs greedy   -0.0 +-  1.5 %  p=0.922  (10 runs)
+== Steps 55-62 of the 1-UAV MH-MCTS run of Figure 7 (100 x 50 m, run seed 42): belief entropy, regions,
+strip step 55 north f   6287 = g1  5299 + g2   +988 (travel   -54, work +5093, length -4051); took north; order [7, 6, 1]; intent [(28, 9, 3), (28, 10, 3), (27, 10, 3), (27, 11, 3)]
+strip step 55 west  f   3288 = g1  3656 + g2   -368 (travel  -202, work +3463, length -3630); took north; order [7, 6, 1]; intent [(28, 9, 3), (28, 10, 3), (27, 10, 3), (27, 11, 3)]
+strip step 56 north f   6455 = g1  5286 + g2  +1169 (travel    +0, work +5220, length -4051); took north; order [7, 6, 1]; intent [(28, 10, 3), (28, 11, 3), (28, 12, 3), (27, 12, 3)]
+strip step 56 west  f   3704 = g1  3706 + g2     -2 (travel    +0, work +3628, length -3630); took north; order [7, 6, 1]; intent [(28, 10, 3), (28, 11, 3), (28, 12, 3), (27, 12, 3)]
+strip step 57 north f   6502 = g1  5293 + g2  +1208 (travel    +0, work +5276, length -4068); took north; order [7, 6, 1]; intent [(28, 11, 3), (28, 12, 3), (27, 12, 3), (26, 12, 3)]
+strip step 57 west  f   4218 = g1  3967 + g2   +251 (travel    +0, work +3938, length -3687); took north; order [7, 6, 1]; intent [(28, 11, 3), (28, 12, 3), (27, 12, 3), (26, 12, 3)]
+strip step 58 north f   5504 = g1  4934 + g2   +570 (travel    +0, work +4515, length -3945); took west; order [7, 6, 1]; intent [(27, 11, 3), (26, 11, 3), (26, 12, 3), (25, 12, 3)]
+strip step 58 west  f   5577 = g1  4779 + g2   +798 (travel    +0, work +4768, length -3970); took west; order [7, 6, 1]; intent [(27, 11, 3), (26, 11, 3), (26, 12, 3), (25, 12, 3)]
+strip step 59 north f   2970 = g1  4369 + g2  -1399 (travel    +0, work +2382, length -3781); took west; order [7, 6, 1]; intent [(26, 11, 3), (25, 11, 3), (25, 12, 3), (24, 12, 3)]
+strip step 59 west  f   4231 = g1  4503 + g2   -273 (travel    +0, work +3741, length -4014); took west; order [7, 6, 1]; intent [(26, 11, 3), (25, 11, 3), (25, 12, 3), (24, 12, 3)]
+strip step 60 north f   2232 = g1  3933 + g2  -1701 (travel  -101, work +2030, length -3630); took west; order [6, 1]; intent [(25, 11, 3), (24, 11, 3), (24, 11, 2), (24, 12, 2)]
+strip step 60 west  f   5138 = g1  4229 + g2   +909 (travel +1714, work +3279, length -4084); took west; order [6, 1]; intent [(25, 11, 3), (24, 11, 3), (24, 11, 2), (24, 12, 2)]
+strip step 61 north f   1483 = g1  3834 + g2  -2351 (travel  +168, work +1263, length -3781); took west; order [6, 1]; intent [(24, 11, 3), (24, 12, 3), (23, 12, 3), (24, 12, 3)]
+strip step 61 west  f   1909 = g1  3172 + g2  -1262 (travel +1368, work +1258, length -3889); took west; order [6, 1]; intent [(24, 11, 3), (24, 12, 3), (23, 12, 3), (24, 12, 3)]
+strip step 62 north f  -1915 = g1  2855 + g2  -4770 (travel -1280, work    +0, length -3490); took west; order [1]; intent [(23, 11, 3), (22, 11, 3), (22, 10, 3), (22, 11, 3)]
+strip step 62 west  f   -103 = g1  2015 + g2  -2117 (travel +1739, work    +0, length -3857); took west; order [1]; intent [(23, 11, 3), (22, 11, 3), (22, 10, 3), (22, 11, 3)]
+== TEMPORARY strip study: the two fixes with 1 UAV (100 x 50 m, range 5, stride 1, seeds 42-51): coverage,
+fix1 original                     coverage@51  71.4% @100  97.3%  mean alt 21.4 m  levels % [0, 2, 15, 66, 17, 0]
+fix1 A: region open while unseen  coverage@51  85.2% @100  99.3%  mean alt 26.8 m  levels % [0, 1, 2, 12, 70, 16]
+fix1 B: discount 0.9              coverage@51  72.7% @100  97.1%  mean alt 21.0 m  levels % [0, 1, 17, 71, 11, 0]
+fix1 A + B                        coverage@51  76.5% @100  99.9%  mean alt 26.1 m  levels % [0, 1, 2, 23, 59, 15]
+== TEMPORARY strip study: first-seen maps and paths, 1 UAV, a run fix A covers fully (seed 44) next to one it
+fixpath seed 44 original                     coverage  93.9%  unseen  6.1% at x -19..50 m, y -6..25 m  alt 24.0 m  avg MSE 0.1153
+fixpath seed 44 A: region open while unseen  coverage 100.0%  unseen  0.0% at -  alt 27.1 m  avg MSE 0.1040
+fixpath seed 44 A + B                        coverage 100.0%  unseen  0.0% at -  alt 27.1 m  avg MSE 0.1075
+fixpath seed 46 original                     coverage  97.3%  unseen  2.7% at x -9..12 m, y 19..25 m  alt 21.7 m  avg MSE 0.1313
+fixpath seed 46 A: region open while unseen  coverage  95.5%  unseen  3.9% at x 9..50 m, y -25..25 m  alt 26.0 m  avg MSE 0.1244
+fixpath seed 46 A + B                        coverage  99.6%  unseen  0.4% at x 12..19 m, y -25..-22 m  alt 23.7 m  avg MSE 0.1196
+== TEMPORARY strip study: the worst seeds of the coverage-guard variants, all fixes side by side.
+fixpath seed 45 original                     coverage 100.0%  unseen  0.0% at -  alt 21.3 m  avg MSE 0.1042
+fixpath seed 45 A                            coverage 100.0%  unseen  0.0% at -  alt 25.2 m  avg MSE 0.1043
+fixpath seed 45 A + B                        coverage 100.0%  unseen  0.0% at -  alt 28.0 m  avg MSE 0.1100
+fixpath seed 45 guard                        coverage  97.7%  unseen  1.4% at x 44..50 m, y -9..3 m  alt 21.1 m  avg MSE 0.1137
+fixpath seed 45 guard + A2 + deadline        coverage 100.0%  unseen  0.0% at -  alt 20.8 m  avg MSE 0.1100
+fixpath seed 44 original                     coverage  93.9%  unseen  6.1% at x -19..50 m, y -6..25 m  alt 24.0 m  avg MSE 0.1153
+fixpath seed 44 A                            coverage 100.0%  unseen  0.0% at -  alt 27.1 m  avg MSE 0.1040
+fixpath seed 44 A + B                        coverage 100.0%  unseen  0.0% at -  alt 27.1 m  avg MSE 0.1075
+fixpath seed 44 guard                        coverage 100.0%  unseen  0.0% at -  alt 20.8 m  avg MSE 0.1070
+fixpath seed 44 guard + A2 + deadline        coverage  97.7%  unseen  2.3% at x -50..-41 m, y -25..-12 m  alt 20.8 m  avg MSE 0.1134
+== TEMPORARY strip study: the worst seeds of the deadline variants (no guard), paths as Figure 16.
+fixpath seed 49 original                     coverage  95.7%  unseen  2.5% at x 9..50 m, y 22..25 m  alt 20.7 m  avg MSE 0.1044
+fixpath seed 49 A                            coverage  99.2%  unseen  0.8% at x -50..-44 m, y 19..25 m  alt 27.3 m  avg MSE 0.1086
+fixpath seed 49 deadline                     coverage  87.7%  unseen 11.9% at x -22..50 m, y -25..25 m  alt 20.4 m  avg MSE 0.1173
+fixpath seed 49 A + deadline                 coverage  98.0%  unseen  2.0% at x 34..50 m, y 19..25 m  alt 23.9 m  avg MSE 0.1046
+fixpath seed 49 A2 + deadline                coverage  95.7%  unseen  3.9% at x -16..3 m, y -25..-12 m  alt 18.7 m  avg MSE 0.1116
+fixpath seed 43 original                     coverage  98.4%  unseen  1.6% at x -9..16 m, y 22..25 m  alt 22.5 m  avg MSE 0.1067
+fixpath seed 43 A                            coverage  99.4%  unseen  0.6% at x 44..50 m, y 19..25 m  alt 27.3 m  avg MSE 0.1056
+fixpath seed 43 deadline                     coverage  96.9%  unseen  3.1% at x -19..6 m, y 19..25 m  alt 21.5 m  avg MSE 0.1104
+fixpath seed 43 A + deadline                 coverage 100.0%  unseen  0.0% at -  alt 26.6 m  avg MSE 0.1073
+fixpath seed 43 A2 + deadline                coverage  88.1%  unseen 11.9% at x -50..-6 m, y 10..25 m  alt 21.2 m  avg MSE 0.1206

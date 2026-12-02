@@ -65,6 +65,16 @@ class MHConfig:
     hl_rebuild: float = 0.5  # rebuild the HL tree once fewer than this share of its regions are open
     budget: bool = False  # mhgreedy only: g2 = work left undone at the mission's end (steps left), not
     #                       the mean finishing time
+    # TEMPORARY (strip study, 1 Dec 2026): a region stays open while more than this share of its cells is
+    # unseen (belief exactly 0.5), and its work is at least its unseen bits. None = off (paper rule).
+    unseen: float | None = None
+    # TEMPORARY (strip study): work = "floor" (paper: entropy above done_entropy, unseen bonus with `unseen`)
+    # or "entropy" (A2: the region's full entropy, no floor, no unseen bonus); deadline: g2 = work left
+    # undone when the mission's steps run out (MissionTime with budget) instead of the mean finishing time.
+    work: str = "floor"
+    deadline: bool = False
+    guided: int = 0  # TEMPORARY (strip study): extra rollout steps towards the first open region of the own
+    #                  order after the horizon; their looks count in g1 (0 = off)
 
 
 class Regions:
@@ -107,6 +117,10 @@ class Regions:
     def entropy(self, b0: np.ndarray) -> np.ndarray:
         """Entropy (bits, full resolution) of each region of a sub-grid belief."""
         return np.bincount(self.label, weights=binary_entropy(b0).ravel(), minlength=self.n) * self.scale
+
+    def unseen(self, b0: np.ndarray) -> np.ndarray:  # TEMPORARY (strip study)
+        """Unseen cells (belief exactly the prior 0.5) of each region, full resolution."""
+        return np.bincount(self.label, weights=(b0 == 0.5).ravel(), minlength=self.n) * self.scale
 
     def mean_entropy(self, b0: np.ndarray) -> np.ndarray:
         """Mean cell entropy (bits) of each region; 1 = unknown, 0 = certain."""
@@ -151,20 +165,36 @@ class MissionTime:
     cached per (start waypoint, open regions, order): most rollouts of a planning step repeat one.
     """
 
-    def __init__(self, reg: Regions, lam: float, done: float):
+    def __init__(self, reg: Regions, lam: float, done: float, unseen: float | None = None, work: str = "floor"):
         self.reg, self.lam, self.done = reg, lam, done
+        self.unseen = unseen  # TEMPORARY (strip study): see MHConfig.unseen
+        self.work_mode = work  # TEMPORARY (strip study): see MHConfig.work
         self._tours: dict = {}  # (start waypoint, open regions) -> nearest-first travel
 
     def open(self, b0: np.ndarray) -> frozenset[int]:
         """Regions not finished yet in the sub-grid belief b0."""
-        return frozenset(int(r) for r in np.flatnonzero(self.reg.mean_entropy(b0) > self.done))
+        is_open = self.reg.mean_entropy(b0) > self.done
+        if self.unseen is not None:  # TEMPORARY (strip study)
+            is_open |= self.reg.unseen(b0) / (self.reg.cells * self.reg.scale) > self.unseen
+        return frozenset(int(r) for r in np.flatnonzero(is_open))
+
+    def measure(self, b: np.ndarray) -> np.ndarray:
+        """What works() needs of a sub-grid belief: region entropies (bits); with `unseen` (TEMPORARY,
+        strip study) stacked with the regions' unseen cells, shape (2, n)."""
+        if self.unseen is None:
+            return self.reg.entropy(b)
+        return np.stack([self.reg.entropy(b), self.reg.unseen(b)])
 
     def work(self, E: np.ndarray, r: int) -> float:
         """Steps to bring region r (entropies E, bits) down to the closing level."""
-        return max(0.0, E[r] - self.done * self.reg.cells[r] * self.reg.scale) / self.lam
+        return float(self.works(E)[r])
 
     def works(self, E: np.ndarray) -> np.ndarray:
         """work() of every region."""
+        if self.work_mode == "entropy":  # TEMPORARY (strip study, A2): full entropy, no floor
+            return (E[0] if E.ndim == 2 else E) / self.lam
+        if E.ndim == 2:  # TEMPORARY (strip study): unseen cells count 1 bit each, never below the floor
+            return np.maximum(E[0] - self.done * self.reg.cells * self.reg.scale, E[1]) / self.lam
         return np.maximum(0.0, E - self.done * self.reg.cells * self.reg.scale) / self.lam
 
     def __call__(self, E: np.ndarray, open_: frozenset[int], robots: list[Robot],
@@ -361,17 +391,24 @@ class MHMCTS(DecMCTS):
         self.last_hl: list[Order | None] = []  # per UAV, its current order (HL intent)
         self._hl_known: list[dict[int, Order | None]] = []  # per UAV, teammates' orders received
         self._grids: list[PlanGrid] = []
+        self.steps, self.t, self._calls = None, 0, 0  # TEMPORARY (strip study): mission length, this step's index
 
     def time_at(self, stride: int) -> "MissionTime":
         """g2 (regions + mission time) on the planning sub-grid of `stride`. Region ids, boxes and
         distances do not depend on the stride, so HL trees and orders carry over when it changes."""
         if stride not in self._times:
             lam = look_rate(self.lat, self.rates, stride) if self.mh.rate == "auto" else float(self.mh.rate)
-            self._times[stride] = MissionTime(Regions(self.lat, stride, self.mh.tile), lam, self.mh.done_entropy)
+            self._times[stride] = MissionTime(Regions(self.lat, stride, self.mh.tile), lam, self.mh.done_entropy,
+                                              self.mh.unseen, self.mh.work)
         return self._times[stride]
+
+    def _budget(self) -> float | None:
+        """TEMPORARY (strip study): steps left in the mission with MHConfig.deadline, else None."""
+        return float(self.steps - self.t) if self.mh.deadline and self.steps else None
 
     def _start_plan(self, grids) -> None:
         self._grids = grids
+        self.t, self._calls = self._calls, self._calls + 1  # TEMPORARY (strip study)
         self.last_open = [self.time_at(g.s).open(g.base) for g in grids]  # each UAV judges with its own belief
         for r, op in enumerate(self.last_open):  # HL trees persist while regions only close
             tree = self.hl_trees.get(r)
@@ -410,14 +447,39 @@ class MHMCTS(DecMCTS):
         if not open_ or self.mh.g2_weight == 0:
             return super()._tree_reward(tree, grid, g, seq, ctx)
         pose, T = tree.root.pose, self.time_at(grid.s)
-        e_stay = T.reg.entropy(g.b)  # after the teammates' looks, before own
+        e_stay = T.measure(g.b)  # after the teammates' looks, before own
         f = super()._tree_reward(tree, grid, g, seq, ctx)
-        e_plan = T.reg.entropy(g.b) if seq else e_stay
+        e_plan = T.measure(g.b) if seq else e_stay
         end = seq[-1] if seq else pose
         orders = [mine] + theirs
-        t_stay = T(e_stay, open_, [(0, (pose.ix, pose.iy))] + others, orders)
-        t_plan = T(e_plan, open_, [(len(seq), (end.ix, end.iy))] + others, orders)
+        budget = self._budget()  # TEMPORARY (strip study): None = paper's mean finishing time
+        t_stay = T(e_stay, open_, [(0, (pose.ix, pose.iy))] + others, orders, budget)
+        t_plan = T(e_plan, open_, [(len(seq), (end.ix, end.iy))] + others, orders, budget)
         return f + self.mh.g2_weight * T.lam * (t_stay - t_plan)
+
+    def _rollout_tail(self, grid, g, pose, ctx, w: float) -> float:
+        """TEMPORARY (strip study, MHConfig.guided): `guided` more steps after the horizon, towards the first open
+        region of the UAV's order (nearest open region without one), then greedy inside it; the looks count."""
+        if not self.mh.guided or not ctx or not ctx[0]:
+            return 0.0
+        open_, mine = ctx[0], ctx[1]
+        T = self.time_at(grid.s)
+        target = next((r for r in (mine or ()) if r in open_), None)
+        if target is None:
+            d = T.reg.dist_all((pose.ix, pose.iy))
+            target = min(open_, key=lambda r: (d[r], r))
+        f = 0.0
+        for _ in range(self.mh.guided):
+            nxt = [q for a in self.lat.admissible(pose) if (q := self.lat.move(pose, a)) is not None]
+            d0 = T.reg.dist((pose.ix, pose.iy), target)
+            if d0 > 0:  # head for the region (best look among the moves that get closer)
+                closer = [q for q in nxt if T.reg.dist((q.ix, q.iy), target) < d0] or nxt
+                pose = closer[int(np.argmax([grid.gain(g, q) for q in closer]))]
+            else:
+                pose = nxt[int(np.argmax([grid.gain(g, q) for q in nxt]))]
+            f += w * grid.observe(g, pose, self.rng)
+            w *= self.cfg.reward_discount
+        return f
 
     def _round_done(self, r: int, tree: Tree, known: dict) -> None:
         """Agent r's HL rollouts of this round, against its new low-level intent and the known
@@ -431,15 +493,16 @@ class MHMCTS(DecMCTS):
         others, theirs = self._teammates(r, known)
         st = self._grids[r].with_others([ll] + [s[0] for s, _ in known.values()], self.rng)
         T = self.time_at(self._grids[r].s)
-        E = T.reg.entropy(st.b)
-        t_null = T(E, open_, [me] + others, [None] + theirs)
+        E = T.measure(st.b)
+        budget = self._budget()  # TEMPORARY (strip study)
+        t_null = T(E, open_, [me] + others, [None] + theirs, budget)
         reg = T.reg if self.mh.hl_rollout == "nearest" else None
         for _ in range(self.mh.hl_rollouts):
             node = hl.select_expand(self.rng)
             order = hl.complete(node, self.rng, reg, me[1])
             if not node.seq:
                 node.seq = order
-            t = T(E, open_, [me] + others, [order] + theirs)
+            t = T(E, open_, [me] + others, [order] + theirs, budget)
             hl.backprop(node, self.mh.g2_weight * T.lam * (t_null - t))
         self.last_hl[r] = hl.exploit_sequence() or None
 
@@ -472,9 +535,12 @@ class MHGreedy:
         self.tie_eps, self.steps, self.t = tie_eps, steps, 0
         self.rng = np.random.default_rng(seed)  # HL tree only
         lam = look_rate(lat, rates, stride) if mh.rate == "auto" else float(mh.rate)
+        if mh.unseen is not None or mh.work != "floor" or mh.deadline or mh.guided:  # TEMPORARY (strip study)
+            raise ValueError("MHConfig.unseen / work / deadline are for mhmcts only")
         self.T = MissionTime(Regions(lat, stride, mh.tile), lam, mh.done_entropy)
         self.hl_trees: dict[int, RegionTree] = {}
         self.last_hl: list[Order | None] = []
+        self.g2_changed: list[float] = []  # per step: share of UAVs whose move g2 changed (vs IG / IGd)
 
     def plan(self, beliefs, poses, nbrs) -> list[str]:
         from mh_dec_mcts.comms.network import neighbours
@@ -490,6 +556,7 @@ class MHGreedy:
         predicted, decided = list(poses), [False] * n
         actions = ["hover"] * n
         self.last_hl = [None] * n
+        changed = 0
         for a in (self.order_rng.permutation(n) if n > 1 else [0]):
             mates = neighbours(predicted, self.range)[a] if n > 1 else []
             if self.overlap and n > 1:
@@ -497,12 +564,18 @@ class MHGreedy:
                     nb_fp = lat.footprint(predicted[nb])
                     for act in scores[a]:
                         scores[a][act] *= 1.0 - iou(nb_fp, lat.footprint(lat.step(poses[a], act)))
+            ig_best = max(scores[a].values())
             if w:
                 others = [(int(decided[j]), (predicted[j].ix, predicted[j].iy)) for j in mates]
                 g2 = self._g2(a, beliefs[a], poses[a], others, budget)
                 scores[a] = {act: v + w * self.T.lam * g2[act] for act, v in scores[a].items()}
+                ig = {act: v - w * self.T.lam * g2[act] for act, v in scores[a].items()}
             actions[a] = pick_best(scores[a], self.rngs[a], self.tie_eps)
+            if w and ig[actions[a]] < ig_best - self.tie_eps:
+                changed += 1  # not a move IG (IGd) alone would have taken
             predicted[a], decided[a] = lat.step(poses[a], actions[a]), True
+        if w:
+            self.g2_changed.append(changed / n)
         return actions
 
     def _g2(self, r: int, belief, pose: Pose, others: list[Robot], budget) -> dict[str, float]:
@@ -559,7 +632,9 @@ def make_mh_mcts(cfg: dict, sc) -> MHMCTS:
     """MH-MCTS for a scenario: low-level settings from `mcts`, the rest from `mh`; planning rng
     seeded from the run (and mcts.planner_seed), as Dec-MCTS in planners.make_planner."""
     c = DecMCTSConfig(**cfg.get("mcts", {}))
-    return MHMCTS(sc.lattice, sc.rates, c, MHConfig(**cfg.get("mh", {})), planning_seed(sc.run_seed, c.planner_seed))
+    pl = MHMCTS(sc.lattice, sc.rates, c, MHConfig(**cfg.get("mh", {})), planning_seed(sc.run_seed, c.planner_seed))
+    pl.steps = int(cfg.get("run", {}).get("steps", 0)) or None  # TEMPORARY (strip study): for MHConfig.deadline
+    return pl
 
 
 def planning_seed(run_seed: int, planner_seed: int) -> list[int]:

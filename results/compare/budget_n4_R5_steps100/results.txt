@@ -1,0 +1,31 @@
+swarm_rect IGd_BM_R5, 4 UAVs: 20 runs x 100 steps (mean +- std over runs; vs the first planner: paired difference +- s.e.; nan = never reached)
+                             planner  steps to 80% cov   to 95%    backfill %   avg MSE         vs greedy (paired)  final MSE mean alt       stall  stalled incomplete      plan s/step
+                              greedy        18 +-   1     22     3.0 +- 2.5    0.0577 +0.0000 +- 0.0000 ( +0.0%)    0.00043    19.0m   7.3 +- 1.1     0/20       0/20    0.314 +- 0.045
+                            mhgreedy        18 +-   1     23     3.6 +- 2.3    0.0551 -0.0026 +- 0.0011 ( -4.5%)    0.00079    19.4m   7.3 +- 1.4     0/20       0/20    0.489 +- 0.061
+                mhgreedy:budget=true        18 +-   1     22     2.3 +- 2.0    0.0593 +0.0016 +- 0.0007 ( +2.8%)    0.00039    19.3m   7.4 +- 1.2     0/20       0/20    0.517 +- 0.077
+              mhgreedy:hl_rollouts=0        18 +-   1     23     3.8 +- 2.8    0.0553 -0.0023 +- 0.0008 ( -4.0%)    0.00084    19.5m   7.3 +- 1.1     0/20       0/20    0.478 +- 0.063
+  mhgreedy:budget=true,hl_rollouts=0        18 +-   1     22     2.8 +- 2.3    0.0596 +0.0019 +- 0.0007 ( +3.3%)    0.00050    19.5m   7.3 +- 1.1     0/20       0/20    0.512 +- 0.087
+ mhgreedy:budget=true,hl_rollouts=30        18 +-   1     22     2.0 +- 1.7    0.0597 +0.0020 +- 0.0012 ( +3.5%)    0.00042    19.6m   7.3 +- 1.1     0/20       0/20    0.524 +- 0.080
+  mhgreedy:budget=true,g2_weight=0.5        18 +-   1     22     2.3 +- 2.0    0.0593 +0.0016 +- 0.0008 ( +2.8%)    0.00047    19.3m   7.4 +- 1.2     0/20       0/20    0.509 +- 0.093
+    mhgreedy:budget=true,g2_weight=2        18 +-   1     22     2.4 +- 2.1    0.0592 +0.0015 +- 0.0007 ( +2.6%)    0.00033    19.2m   7.3 +- 1.2     0/20       0/20    0.498 +- 0.101
+
+                     avg MSE per run   median      std  90th pct    worst  stall >= trap  avg MSE of stalled runs
+                              greedy   0.0563   0.0049    0.0655   0.0690          0/20                      nan
+                            mhgreedy   0.0544   0.0024    0.0584   0.0611          0/20                      nan
+                mhgreedy:budget=true   0.0594   0.0048    0.0637   0.0721          0/20                      nan
+              mhgreedy:hl_rollouts=0   0.0546   0.0036    0.0582   0.0682          0/20                      nan
+  mhgreedy:budget=true,hl_rollouts=0   0.0586   0.0045    0.0674   0.0696          0/20                      nan
+ mhgreedy:budget=true,hl_rollouts=30   0.0594   0.0032    0.0639   0.0657          0/20                      nan
+  mhgreedy:budget=true,g2_weight=0.5   0.0603   0.0047    0.0635   0.0721          0/20                      nan
+    mhgreedy:budget=true,g2_weight=2   0.0585   0.0049    0.0647   0.0721          0/20                      nan
+
+                                team        overlap   connectivity   misalignment      balance
+                              greedy   0.153 +-0.048   0.528 +-0.109   0.009 +-0.003  0.11 +-0.07
+                            mhgreedy   0.162 +-0.040   0.508 +-0.084   0.007 +-0.001  0.10 +-0.04
+                mhgreedy:budget=true   0.137 +-0.031   0.475 +-0.077   0.011 +-0.003  0.09 +-0.04
+              mhgreedy:hl_rollouts=0   0.169 +-0.043   0.522 +-0.120   0.007 +-0.001  0.11 +-0.06
+  mhgreedy:budget=true,hl_rollouts=0   0.136 +-0.026   0.477 +-0.097   0.011 +-0.002  0.09 +-0.04
+ mhgreedy:budget=true,hl_rollouts=30   0.138 +-0.030   0.470 +-0.081   0.011 +-0.002  0.09 +-0.04
+  mhgreedy:budget=true,g2_weight=0.5   0.138 +-0.042   0.471 +-0.077   0.011 +-0.003  0.09 +-0.04
+    mhgreedy:budget=true,g2_weight=2   0.142 +-0.039   0.488 +-0.096   0.010 +-0.003  0.09 +-0.03
+

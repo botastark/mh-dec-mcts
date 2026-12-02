@@ -1,0 +1,1 @@
+swarm_rect: 2 conditions x 10 runs x 100 steps on 16 processes

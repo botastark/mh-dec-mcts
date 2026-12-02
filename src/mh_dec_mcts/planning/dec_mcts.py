@@ -69,6 +69,13 @@ class DecMCTSConfig:
     log_root: bool = False  # keep root_log: per step and UAV, the root's action values (diagnosis)
     switch_cov: float | None = None  # planners.PhaseSwitch: the team flies the setting's greedy once
     #                                  the UAVs' mean coverage reaches this (None: never)
+    # TEMPORARY (strip study, 1 Dec 2026): planners.CoverageGuard. guard: slack (steps) at which a UAV stops
+    # planning and flies the remaining coverage tour at level guard_level; None = off.
+    guard: int | None = None
+    guard_level: int = 3
+    guard_mode: str = "hard"  # hard: fly the committed tour; soft: scale MH's g2_weight as slack shrinks
+    guard_window: int = 30  # soft: slack (steps) below which the weight starts to rise
+    guard_boost: float = 4.0  # soft: weight x (1 + boost) at slack <= 0
 
 
 class Node:
@@ -262,6 +269,10 @@ class DecMCTS:
     def _delivered(self, sender: int, receiver: int) -> None:
         """Called when sender's message of this round reaches receiver (Dec-MCTS: nothing)."""
 
+    def _rollout_tail(self, grid, g, pose, ctx, w: float) -> float:
+        """TEMPORARY (strip study): extra reward of a rollout after the horizon (Dec-MCTS: none)."""
+        return 0.0
+
     def _tree_reward(self, tree: Tree, grid: PlanGrid, g: State, seq: list[Pose], ctx) -> float:
         """Utility of the tree part `seq` of a rollout; takes its looks on g in place."""
         return grid.sequence_gain(g, seq, self.rng, self.cfg.reward_discount)
@@ -301,6 +312,7 @@ class DecMCTS:
             seq.append(pose)
             f += w * grid.observe(g, pose, self.rng)
             w *= self.cfg.reward_discount
+        f += self._rollout_tail(grid, g, pose, ctx, w)  # TEMPORARY (strip study): 0 for Dec-MCTS
         if not node.seq:
             node.seq = tuple(seq)
         tree.backprop(node, f)

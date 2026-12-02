@@ -1,0 +1,28 @@
+# Field-shape study, large elongated field: swarm.yaml with a 400 m x 160 m field (8 x 3.2 the
+# square's sides, aspect 2.5). Same lattice spacing (3.125 m): 129 x 52 waypoints x 6 altitudes;
+# clusters sized as on the 50 x 50 m field (ref 50 m). Planner parameters come from the spec, as on
+# the other fields. MH's 25 m tiles give 16 x 7 regions here (cost: ~40 s/step for MH-MCTS H4 at
+# stride 1, 4 UAVs; Dec-MCTS ~10 s/step: the planner copies the 4.1 M-cell belief per rollout).
+#   python scripts/run.py configs/swarm_wide.yaml --setting IGd_BM_R5 --n 4 \
+#       --planners greedy decmcts:horizon=4,rollout=greedy mhmcts:horizon=4,rollout=greedy
+name: swarm_wide
+seed: 42
+compat: null
+
+grid:    {size_x: 400, size_y: 160, cell: 0.125}   # 1280 rows x 3200 cols
+lattice: {xy_step: 3.125, h_min: null, h_step: null, n_alt: 6, fov_deg: 60}
+field:   {type: gaussian, r: 5, ref: 50.0}
+sensor:  {type: theoretical, a: 1.0, b: 0.015}
+agents:  {n: 4, start: legacy}
+run:     {weights: adaptive, steps: 100, runs: 20}
+
+settings:
+  IG_BS_Rinf: {range: 129, sharing: BS, greedy: ig}   # 129 waypoints = whole field
+  IGd_BM_R5:  {range: 5,   sharing: BM, greedy: igd}
+
+mcts:                    # as swarm.yaml; horizon and rollout come from the planner spec
+  variant: single
+  horizon: 3
+  iterations: 10
+  rollouts: 10
+  gamma: 0.99

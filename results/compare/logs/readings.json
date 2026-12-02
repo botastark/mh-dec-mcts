@@ -1,0 +1,64 @@
+{
+  "A": [
+    "Fig. 3: IG has the lowest average MSE (0.032); Sweep is +167 % and Random +391 % on the same runs. After 300 steps IG's map is almost certain (0.001 bits/cell); Random's is still at 0.42.",
+    "Fig. 4: with equal weights the result does not depend on the field's r (about 0.080 everywhere). Biased weights depend strongly on r (0.295 at r = 0, 0.042 at r = 5). Adaptive weights give 0.080 for r <= 2 and 0.048-0.054 for r >= 3.",
+    "Fig. 5: sharing beliefs (BS / BM) lowers MSE more as the team grows (8 UAVs, range 16: 0.010 vs 0.048 without sharing). IGd is never better than IG on these runs, and is 26-34 % worse with 8 UAVs at range 5 or without sharing.",
+    "Fig. 5 ran on an earlier commit (4c26bf6); it uses greedy planners only, so the stride change does not affect it."
+  ],
+  "B": [
+    "4 UAVs, range 5: MH-MCTS is the best planner. It beats greedy by 4.6 % and 7.5 % on the two seed sets; pooled over 40 runs -6.1 +- 2.9 % (p = 0.0005), and -5.3 +- 2.5 % vs Dec-MCTS. Dec-MCTS is level with greedy (pooled -0.9 +- 3.3 %).",
+    "4 UAVs, unlimited comms: Dec-MCTS matches greedy on average MSE (pooled -0.5 +- 1.0 %) but roughly halves the final MSE (-44 % and -60 %, both significant). MH-MCTS is worse on both seed sets (pooled +4.3 +- 1.3 %; better than greedy in only 3 of 40 runs).",
+    "1 UAV: no planner is significantly better than greedy (Dec-MCTS pooled -3.4 +- 5.0 %). MH-MCTS is worse than Dec-MCTS (+6.0 +- 2.6 %). On seeds 1042 Dec-MCTS's final MSE is 81 % worse than greedy's.",
+    "Dynamics, range 5 (seeds 42): both tree planners are ahead of greedy at step 25 (MSE 0.050 / 0.053 vs 0.063). Dec-MCTS then falls behind by step 50 (0.015 vs 0.009) while MH stays ahead (0.008). With unlimited comms MH is slower mid-mission (0.0037 vs 0.0015 at step 50) and catches up by the end.",
+    "Cost per step (team, stride 1, loaded machine): greedy 0.1-1 s, Dec-MCTS 1-15 s, MH-MCTS 4-18 s."
+  ],
+  "C": [
+    "No horizon beats greedy significantly on seeds 42: H1 -0.3 %, H4 +2.2 %, H8 -3.1 +- 3.5 %, H16 -4.6 +- 4.6 % (10 runs). H2 is significantly worse (+9.6 %); the cause is unknown.",
+    "Longer horizons lead early: MSE at step 25 falls from 0.070 (H1) to 0.050 (H4), 0.038 (H8) and 0.028 (H16), against greedy's 0.063 (0.058 on the 10 H16 runs). Part of the lead is lost later; H16's final MSE is 82 % worse (not significant).",
+    "Cost grows with the horizon: 4 s/step at H1, 13.5 at H4, 31 at H8, 60 at H16.",
+    "Not run: the horizon sweep on seeds 1042 and runs 10-19 of H16 (stopped; H16 on hold)."
+  ],
+  "D": [
+    "Average MSE barely depends on the stride: every stride is within 4 % of stride 1 (none significant for Dec-MCTS or greedy at range 5).",
+    "The final map degrades from stride 4: Dec-MCTS final MSE +155 % (stride 4) and +181 % (stride 8), greedy +231 % and +210 %, all significant. Stride 8 also raises the late altitude (Dec-MCTS 23.4 m vs 20.4 m at stride 1; MH 24.5 m).",
+    "Stride 2 is as good as stride 1 for Dec-MCTS (-1.1 +- 4.3 % vs stride 1) at a quarter of the CPU (3.4 vs 13.5 s/step). For MH, stride 2 keeps most of the average-MSE gain (-4.9 % vs Dec-MCTS stride 1, against -6.7 % at stride 1) but not the final map (4.4e-4 vs 1.7e-4).",
+    "1 UAV: the stride makes no difference (all within 3 %). One UAV does not cover the field in 100 steps, so its final map is limited by coverage, not by resolution.",
+    "Adaptive stride (8, then 1 at 90 % coverage) removes the altitude rise but saves little CPU with 4 UAVs (10 s/step), because they reach 90 % coverage by about step 17."
+  ],
+  "E": [
+    "Both parts of MH cause its loss under unlimited comms. Against Dec-MCTS: mission-time weight 0.5 costs +2.2 %, weight 1 costs +5.3 %, and weight 1 without the HLP only +1.3 % (all significant).",
+    "The earlier stride-8 series shows the same dose-response: weight 0 = Dec-MCTS, 0.25 +2.2 %, 0.5 +4.5 %, 1 +7.3 %, no HLP +2.7 %.",
+    "The loss is in mid-mission (MSE at step 50: 0.0037 vs 0.0015 for Dec-MCTS); MH's final map is as good as Dec-MCTS's."
+  ],
+  "F": [
+    "The horizon is not the cause: Dec-MCTS H1 flies as high as H4 (20.3 vs 20.4 m) while greedy flies at 17.9 m.",
+    "The reward shape is not the cause: with the b(1-b) reward the tree flies at 21.6 m with the same MSE (-2.1 +- 3.3 % vs the entropy reward).",
+    "Stride 8 adds to the gap (23.4 m).",
+    "With unlimited comms (greedy = IG) the tree flies as high as greedy (20.4 vs 21.1 m). So at range 5 the gap is mostly greedy (IGd) flying low: its overlap discount penalises the larger footprints of higher looks.",
+    "Root log: the tree takes greedy's move in 81 % of steps early, but only 41-46 % in the last 20 steps of a 4-UAV mission. Late, greedy descends in 25-27 % of its moves, the tree in 8-10 %. Logging does not change the run (identical results)."
+  ],
+  "G": [
+    "On the same runs, other planning randomness alone moves average MSE by +0.8 % and +4.8 % (greedy, seeds 42), +4.7 % and -0.5 % (greedy, seeds 1042), and +1.4 % and +0.2 % (Dec-MCTS copies vs their original).",
+    "One greedy copy shows a 'significant' +80 % final MSE: final-MSE differences at 20 runs are mostly noise.",
+    "So a difference under about 5 % in average MSE on one seed set of 20 runs can be noise. A claim needs both seed sets (40 runs)."
+  ],
+  "H": [
+    "Time-based mhgreedy matches MH-MCTS at range 5 (-4.5 % vs greedy at 100 steps, -3.9 % at 50) at about 1 s/step instead of 17. It loses badly with unlimited comms (+15-16 %) and with a depot start (+21.9 %, section J).",
+    "The HLP causes those losses. Without it (hl_rollouts = 0) mhgreedy is never significantly worse than greedy: range 5 -4.0 % / -3.5 % (significant), unlimited +0.2 / +0.3 %, 1 UAV -3.6 / -4.5 % at 100 / 200 steps (not significant).",
+    "The budget version does not help anywhere. Where the steps suffice it never changes a move (0.00 with unlimited comms at 100 steps and 1 UAV at 200 steps), so all budget variants are identical. Where it does act, it is as harmful as the time-based term with the HLP (+14.9 % with unlimited comms at 50 steps), and at range 5 it loses the gain (+2.8 % at 100 steps).",
+    "A bigger HLP search (30 rollouts) or another weight (0.5, 2) does not change this."
+  ],
+  "I": [
+    "Switching to greedy at 90 % coverage keeps MH's result (+0.5 +- 1.7 % at range 5, -0.3 +- 0.4 % unlimited, vs MH at stride 2) at about two thirds of the CPU. Switching at 50 % coverage is worse (+9.4 %).",
+    "With unlimited comms the switch cannot help: MH loses its ground before 90 % coverage."
+  ],
+  "J": [
+    "Depot start: Dec-MCTS beats greedy (-4.6 +- 1.2 %, 10 runs); MH-MCTS does not (+3.8 %), and time-based mhgreedy is much worse (+21.9 %). The budget version avoids that loss (+2.7 %).",
+    "Comms range 2: MH-MCTS has the largest gain seen so far (-14.8 +- 12.3 %), not significant at 10 runs. With range 5 (-6.1 % pooled) this suggests MH's advantage grows as comms shrink: the best candidate to confirm with 20 runs on both seed sets.",
+    "Field correlation r = 3 and r = 8: Dec-MCTS is level with greedy (+3.6 %, +2.4 %, not significant)."
+  ],
+  "K": [
+    "Kept for the record only; the current-code runs in sections B-F replace them. Some of these folders ran on an older field generator, so they are never paired with current runs.",
+    "Not rerun at stride 1 yet: the old horizon sweeps (square and rectangle, H2-H24) and the 1-UAV MH studies (tile size, region closing level, HLP gamma)."
+  ]
+}
